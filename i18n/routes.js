@@ -12,5 +12,6 @@ export default {
   "visus-medical-suite.html": "/en/visus-medical-suite.html",
   "modulos-captura-video-usb.html": "/en/usb-video-capture-modules.html",
   "privacidade.html": "/en/privacy.html",
-  "termos-de-uso.html": "/en/terms-of-use.html"
+  "termos-de-uso.html": "/en/terms-of-use.html",
+  "pacotes.html": "/en/packages.html"
 };
