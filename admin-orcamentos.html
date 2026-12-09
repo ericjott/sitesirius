@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex,nofollow" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>Painel de orçamentos | Sirius Dynamics</title>
-    <link rel="stylesheet" href="styles/orcamento.css?v=3" />
+    <link rel="stylesheet" href="styles/orcamento.css?v=5" />
     <style>
       .ad { margin: 0 auto; max-width: 1240px; padding: 2.5rem clamp(1.25rem,5vw,4rem) 5rem; }
       .ad h1 { font-size: clamp(2rem,4vw,3rem); font-weight: 600; letter-spacing: -.035em; margin: 0 0 .4rem; }
@@ -32,6 +32,8 @@
       .ad-desc.open { max-height: none; }
       .ad-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
       .ad-tags span { background: var(--panel); border-radius: 6px; font-size: .74rem; padding: .15rem .45rem; }
+      .ad-tags span.ad-tag-forte { background: var(--blue-soft); color: var(--blue-2); }
+      .ad-anexos .ad-more { margin-right: .7rem; padding: 0; text-align: left; }
       .ad-act { align-content: start; display: grid; gap: .45rem; justify-items: stretch; min-width: 11rem; }
       .ad-act label.oc-btn { cursor: pointer; }
       .ad-act input[type=file] { display: none; }
@@ -79,7 +81,9 @@
       'use strict';
       const $ = (s) => document.querySelector(s);
       const TECH = { prototipos: 'P&D e protótipos', ia: 'IA e agentes', simulacao: 'Simulação ANSYS', uav: 'UAV / drones', visao: 'Visão computacional', medico: 'Tecnologia médica', software: 'Software e web', eletronica: 'Eletrônica e firmware' };
-      const ROT = { estagio: { ideia: 'Ideia', conceito: 'Conceito', prototipo: 'Protótipo', produto: 'Produto' }, prazo: { imediato: 'Imediato', '3m': 'Até 3 meses', '6m': 'Até 6 meses', '12m': 'Até 12 meses' }, investimento: { ate50: 'Até R$ 50 mil', '50a150': 'R$ 50–150 mil', '150a500': 'R$ 150–500 mil', acima500: 'Acima de R$ 500 mil', definir: 'A definir' } };
+      const ROT = { estagio: { ideia: 'Ideia', conceito: 'Conceito', prototipo: 'Protótipo', produto: 'Produto', existente: 'Sistema em operação' }, prazo: { imediato: 'Imediato', '3m': 'Até 3 meses', '6m': 'Até 6 meses', '12m': 'Até 12 meses', flexivel: 'Prazo flexível' },
+        servicos: { desenvolvimento: 'Desenvolvimento sob medida', mvp: 'MVP / prova de conceito', consultoria: 'Consultoria técnica', arquitetura: 'Arquitetura e revisão', migracao: 'Migração / modernização', integracao: 'Integração de sistemas', sustentacao: 'Manutenção e suporte', equipe: 'Equipe dedicada', pesquisa: 'Pesquisa e P&D', hardware: 'Fabricação / hardware', seguranca: 'Auditoria e segurança', regulatorio: 'Certificação e regulatório', treinamento: 'Treinamento', outro: 'Outro serviço' },
+        setor: { industria: 'Indústria', saude: 'Saúde', agro: 'Agronegócio', energia: 'Energia', varejo: 'Varejo e e-commerce', financeiro: 'Financeiro', logistica: 'Logística', governo: 'Governo', defesa: 'Defesa', educacao: 'Educação', construcao: 'Construção', telecom: 'Telecom', mineracao: 'Mineração', automotivo: 'Automotivo', tecnologia: 'Tecnologia', servicos: 'Serviços', pesquisa: 'Pesquisa / universidade', outro: 'Outro setor' }, investimento: { ate50: 'Até R$ 50 mil', '50a150': 'R$ 50–150 mil', '150a500': 'R$ 150–500 mil', acima500: 'Acima de R$ 500 mil', definir: 'A definir' } };
       let senha = sessionStorage.getItem('sirius_admin') || '';
       let pedidos = [];
       const toast = (m) => { const t = $('#oc-toast'); t.textContent = m; t.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('is-on'), 2600); };
@@ -105,7 +109,7 @@
 
       function render() {
         const q = $('#ad-busca').value.trim().toLowerCase();
-        const lista = pedidos.filter((p) => !q || [p.protocolo, p.nome, p.empresa, p.email, p.titulo].join(' ').toLowerCase().includes(q));
+        const lista = pedidos.filter((p) => !q || [p.protocolo, p.nome, p.empresa, p.email, p.titulo, ...(p.tecnologias || [])].join(' ').toLowerCase().includes(q));
         const pend = pedidos.filter((p) => !p.plano).length;
         const atras = pedidos.filter((p) => !p.plano && new Date(p.previstoAte) < Date.now()).length;
         $('#ad-stats').replaceChildren(
@@ -136,12 +140,15 @@
             el('p', {}, [p.nome, p.cargo, p.empresa].filter(Boolean).join(' · ')),
             el('p', {}, p.email + (p.telefone ? ' · ' + p.telefone : '')),
             el('p', {}, 'Recebido ' + fmt(p.criadoEm) + ' · prazo ' + fmt(p.previstoAte)),
+            (p.anexos || []).length ? el('p', { class: 'ad-anexos' }, 'Anexos do cliente: ', (p.anexos || []).map((a, i) => el('button', { class: 'ad-more', type: 'button', onclick: () => verAnexo(p, i) }, a.nome + ' (' + Math.max(1, Math.round(a.bytes / 1024)) + ' KB)'))) : null,
             p.plano ? el('p', {}, 'PDF: ' + p.plano.nome + ' · ' + Math.round(p.plano.bytes / 1024) + ' KB · ' + fmt(p.plano.enviadoEm)) : null,
           ),
           el('div', {},
             desc,
             p.descricao.length > 280 ? el('button', { class: 'ad-more', type: 'button', onclick: (e) => { desc.classList.toggle('open'); e.target.textContent = desc.classList.contains('open') ? 'Mostrar menos' : 'Mostrar tudo'; } }, 'Mostrar tudo') : null,
             el('div', { class: 'ad-tags' },
+              p.setor ? el('span', { class: 'ad-tag-forte' }, ROT.setor[p.setor]) : null,
+              (p.servicos || []).map((s) => el('span', { class: 'ad-tag-forte' }, ROT.servicos[s])),
               p.tecnologias.map((t) => el('span', {}, TECH[t] || t)),
               p.estagio ? el('span', {}, ROT.estagio[p.estagio]) : null,
               p.prazo ? el('span', {}, ROT.prazo[p.prazo]) : null,
@@ -168,6 +175,11 @@
         const r = await api('?pdf=1&protocolo=' + encodeURIComponent(p.protocolo));
         if (!r.ok) return toast('PDF não encontrado.');
         window.open(URL.createObjectURL(await r.blob()), '_blank', 'noopener');
+      }
+      async function verAnexo(p, i) {
+        const r = await api('?anexo=' + i + '&protocolo=' + encodeURIComponent(p.protocolo));
+        if (!r.ok) return toast('Anexo não encontrado.');
+        window.open(URL.createObjectURL(await r.blob()), '_blank');
       }
       async function remover(p) {
         if (!confirm('Remover o PDF de ' + p.protocolo + '? O cliente deixará de vê-lo.')) return;

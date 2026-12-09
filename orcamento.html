@@ -7,8 +7,8 @@
     <title>Orçamento técnico | Sirius Dynamics</title>
     <meta name="description" content="Solicite um orçamento técnico à Sirius Dynamics: descreva o desafio, escolha as tecnologias e receba o plano do projeto em PDF em até 24 horas." />
     <meta name="robots" content="index,follow" />
-    <link rel="stylesheet" href="styles/orcamento.css?v=3" />
-        <!-- i18n:alternates --><link rel="alternate" hreflang="pt-BR" href="https://www.siriusdynamics.com.br/orcamento.html" /><link rel="alternate" hreflang="en" href="https://www.siriusdynamics.com.br/en/quote.html" /><link rel="alternate" hreflang="x-default" href="https://www.siriusdynamics.com.br/en/quote.html" /><!-- /i18n:alternates -->
+    <link rel="stylesheet" href="styles/orcamento.css?v=5" />
+            <!-- i18n:alternates --><link rel="alternate" hreflang="pt-BR" href="https://www.siriusdynamics.com.br/orcamento.html" /><link rel="alternate" hreflang="en" href="https://www.siriusdynamics.com.br/en/quote.html" /><link rel="alternate" hreflang="x-default" href="https://www.siriusdynamics.com.br/en/quote.html" /><!-- /i18n:alternates -->
   </head>
   <body class="oc">
     <header class="oc-top">
@@ -58,17 +58,17 @@
             </fieldset>
 
             <fieldset class="oc-step" data-step="2">
-              <legend><span>02</span>Que tecnologia o projeto envolve?</legend>
-              <p class="oc-help">Selecione uma ou mais áreas.</p>
-              <div class="oc-tech" id="oc-tech">
-                <label><input type="checkbox" name="tecnologias" value="prototipos" /><span><code>rnd.prototype</code><b>P&amp;D e protótipos integrados</b><small>Hardware, mecânica, firmware e testes em um único fluxo.</small></span></label>
-                <label><input type="checkbox" name="tecnologias" value="ia" /><span><code>ai.agents</code><b>Inteligência artificial e agentes</b><small>LLMs, RAG, agentes e modelos preditivos.</small></span></label>
-                <label><input type="checkbox" name="tecnologias" value="simulacao" /><span><code>sim.fea_cfd</code><b>Simulação ANSYS</b><small>Estrutural, fluidos, térmica e multifísica.</small></span></label>
-                <label><input type="checkbox" name="tecnologias" value="uav" /><span><code>uav.platform</code><b>UAV / drones</b><small>Configuração, integração e ensaio de aeronaves.</small></span></label>
-                <label><input type="checkbox" name="tecnologias" value="visao" /><span><code>cv.edge</code><b>Visão computacional</b><small>Inspeção, detecção e processamento embarcado.</small></span></label>
-                <label><input type="checkbox" name="tecnologias" value="medico" /><span><code>med.imaging</code><b>Tecnologia médica</b><small>Endoscopia, captura de vídeo e software clínico.</small></span></label>
-                <label><input type="checkbox" name="tecnologias" value="software" /><span><code>sw.platform</code><b>Software e sistemas web</b><small>Aplicações, integrações e painéis.</small></span></label>
-                <label><input type="checkbox" name="tecnologias" value="eletronica" /><span><code>hw.firmware</code><b>Eletrônica e firmware</b><small>Placas, sensores, comunicação e controle.</small></span></label>
+              <legend><span>02</span>Que tecnologias o projeto envolve?</legend>
+              <p class="oc-help">Busque entre mais de mil tecnologias ou navegue por área. Não achou? Digite e adicione a sua. Se ainda não sabe, escolha “Não sei / preciso de orientação”.</p>
+              <div class="oc-search">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="oc-busca" type="search" autocomplete="off" placeholder="Buscar: AWS, React, ESP32, CLP, LGPD, drones…" aria-label="Buscar tecnologia" />
+              </div>
+              <div class="oc-cats" id="oc-cats" aria-label="Áreas"></div>
+              <div class="oc-cloud" id="oc-tech" aria-live="polite"></div>
+              <div class="oc-picked" id="oc-picked-box" hidden>
+                <span class="oc-choice-l">Selecionadas · <b id="oc-picked-n">0</b></span>
+                <div class="oc-picked-list" id="oc-picked"></div>
               </div>
             </fieldset>
 
@@ -77,12 +77,55 @@
               <label class="oc-field"><span>Título do projeto</span><input name="titulo" maxlength="160" placeholder="Ex.: Sistema de inspeção visual para linha de montagem" /></label>
               <label class="oc-field"><span>Descreva o desafio</span><textarea name="descricao" rows="6" required minlength="20" maxlength="5000" placeholder="Contexto, problema, requisitos conhecidos, restrições e o resultado esperado."></textarea><em class="oc-hint"><span id="oc-count">0</span> / 5000 caracteres · mínimo 20</em></label>
               <div class="oc-choice">
+                <span class="oc-choice-l">Tipo de serviço <small>(uma ou mais)</small></span>
+                <div class="oc-pills" data-name="servicos">
+                  <label><input type="checkbox" name="servicos" value="desenvolvimento" /><span>Desenvolvimento sob medida</span></label>
+                  <label><input type="checkbox" name="servicos" value="mvp" /><span>MVP / prova de conceito</span></label>
+                  <label><input type="checkbox" name="servicos" value="consultoria" /><span>Consultoria técnica</span></label>
+                  <label><input type="checkbox" name="servicos" value="arquitetura" /><span>Arquitetura e revisão</span></label>
+                  <label><input type="checkbox" name="servicos" value="migracao" /><span>Migração / modernização</span></label>
+                  <label><input type="checkbox" name="servicos" value="integracao" /><span>Integração de sistemas</span></label>
+                  <label><input type="checkbox" name="servicos" value="sustentacao" /><span>Manutenção e suporte</span></label>
+                  <label><input type="checkbox" name="servicos" value="equipe" /><span>Equipe dedicada</span></label>
+                  <label><input type="checkbox" name="servicos" value="pesquisa" /><span>Pesquisa e P&amp;D</span></label>
+                  <label><input type="checkbox" name="servicos" value="hardware" /><span>Fabricação / hardware</span></label>
+                  <label><input type="checkbox" name="servicos" value="seguranca" /><span>Auditoria e segurança</span></label>
+                  <label><input type="checkbox" name="servicos" value="regulatorio" /><span>Certificação e regulatório</span></label>
+                  <label><input type="checkbox" name="servicos" value="treinamento" /><span>Treinamento</span></label>
+                  <label><input type="checkbox" name="servicos" value="outro" /><span>Outro</span></label>
+                </div>
+              </div>
+              <div class="oc-choice">
+                <span class="oc-choice-l">Setor</span>
+                <div class="oc-pills" data-name="setor">
+                  <label><input type="radio" name="setor" value="industria" /><span>Indústria</span></label>
+                  <label><input type="radio" name="setor" value="saude" /><span>Saúde</span></label>
+                  <label><input type="radio" name="setor" value="agro" /><span>Agronegócio</span></label>
+                  <label><input type="radio" name="setor" value="energia" /><span>Energia</span></label>
+                  <label><input type="radio" name="setor" value="varejo" /><span>Varejo e e-commerce</span></label>
+                  <label><input type="radio" name="setor" value="financeiro" /><span>Financeiro</span></label>
+                  <label><input type="radio" name="setor" value="logistica" /><span>Logística</span></label>
+                  <label><input type="radio" name="setor" value="governo" /><span>Governo</span></label>
+                  <label><input type="radio" name="setor" value="defesa" /><span>Defesa</span></label>
+                  <label><input type="radio" name="setor" value="educacao" /><span>Educação</span></label>
+                  <label><input type="radio" name="setor" value="construcao" /><span>Construção</span></label>
+                  <label><input type="radio" name="setor" value="telecom" /><span>Telecom</span></label>
+                  <label><input type="radio" name="setor" value="mineracao" /><span>Mineração</span></label>
+                  <label><input type="radio" name="setor" value="automotivo" /><span>Automotivo</span></label>
+                  <label><input type="radio" name="setor" value="tecnologia" /><span>Tecnologia</span></label>
+                  <label><input type="radio" name="setor" value="servicos" /><span>Serviços</span></label>
+                  <label><input type="radio" name="setor" value="pesquisa" /><span>Pesquisa / universidade</span></label>
+                  <label><input type="radio" name="setor" value="outro" /><span>Outro</span></label>
+                </div>
+              </div>
+              <div class="oc-choice">
                 <span class="oc-choice-l">Estágio atual</span>
                 <div class="oc-pills" data-name="estagio">
                   <label><input type="radio" name="estagio" value="ideia" /><span>Ideia</span></label>
                   <label><input type="radio" name="estagio" value="conceito" /><span>Conceito</span></label>
                   <label><input type="radio" name="estagio" value="prototipo" /><span>Protótipo</span></label>
                   <label><input type="radio" name="estagio" value="produto" /><span>Produto</span></label>
+                  <label><input type="radio" name="estagio" value="existente" /><span>Sistema em operação</span></label>
                 </div>
               </div>
               <div class="oc-choice">
@@ -92,6 +135,7 @@
                   <label><input type="radio" name="prazo" value="3m" /><span>Até 3 meses</span></label>
                   <label><input type="radio" name="prazo" value="6m" /><span>Até 6 meses</span></label>
                   <label><input type="radio" name="prazo" value="12m" /><span>Até 12 meses</span></label>
+                  <label><input type="radio" name="prazo" value="flexivel" /><span>Flexível</span></label>
                 </div>
               </div>
               <div class="oc-choice">
@@ -103,6 +147,16 @@
                   <label><input type="radio" name="investimento" value="acima500" /><span>Acima de R$ 500 mil</span></label>
                   <label><input type="radio" name="investimento" value="definir" /><span>A definir</span></label>
                 </div>
+              </div>
+              <div class="oc-choice">
+                <span class="oc-choice-l">Documentos de apoio <small>(opcional)</small></span>
+                <label class="oc-drop" id="oc-drop">
+                  <input type="file" id="oc-files" accept="application/pdf,.pdf" multiple />
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><b>Anexe PDFs</b> ou arraste até aqui</span>
+                  <small>Especificação, desenho técnico, edital, briefing. Até 3 arquivos, 2,5 MB no total.</small>
+                </label>
+                <ul class="oc-files" id="oc-file-list"></ul>
               </div>
               <label class="oc-switch"><input type="checkbox" name="nda" /><span class="oc-switch-ui" aria-hidden="true"></span><span>O projeto exige acordo de confidencialidade (NDA) antes do detalhamento</span></label>
             </fieldset>
@@ -204,7 +258,8 @@
     </footer>
 
     <div class="oc-toast" id="oc-toast" role="status" aria-live="polite"></div>
-    <script src="scripts/orcamento.js?v=3" defer></script>
+    <script src="scripts/orcamento-catalogo.js?v=1" defer></script>
+    <script src="scripts/orcamento.js?v=4" defer></script>
   <!-- i18n:switch --><style>.lang-switch{background:rgba(10,12,16,.86);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-left:0;border-radius:0 10px 10px 0;display:flex;flex-direction:column;font:600 11px/1 system-ui,-apple-system,Segoe UI,sans-serif;gap:2px;left:0;letter-spacing:.08em;padding:4px;position:fixed;top:50%;transform:translateY(-50%);z-index:10001}.lang-switch a,.lang-switch span{border-radius:7px;color:#fff;padding:8px 7px;text-align:center;text-decoration:none}.lang-switch span{background:#fff;color:#0a0c10}.lang-switch a:hover,.lang-switch a:focus-visible{background:rgba(255,255,255,.18)}@media(max-width:760px){.lang-switch{border-left:1px solid rgba(255,255,255,.22);border-radius:999px;bottom:16px;flex-direction:row;left:16px;top:auto;transform:none}.lang-switch a,.lang-switch span{border-radius:999px;padding:8px 10px}}</style><nav class="lang-switch" aria-label="Idioma"><span aria-current="true">PT</span><a href="/en/quote.html?lang=en" hreflang="en" lang="en" title="View in English">EN</a></nav><!-- /i18n:switch -->
 </body>
 </html>

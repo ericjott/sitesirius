@@ -1,9 +1,10 @@
 // Painel interno (cabeçalho X-Admin-Senha obrigatório).
 // GET    /api/admin-orcamentos                     → lista de pedidos
 // GET    /api/admin-orcamentos?protocolo=…&pdf=1   → PDF anexado
+// GET    /api/admin-orcamentos?protocolo=…&anexo=N → anexo enviado pelo cliente
 // POST   /api/admin-orcamentos  {protocolo, nome, pdfBase64} → anexa o plano
 // DELETE /api/admin-orcamentos?protocolo=…         → remove o plano
-import { adminAutorizado, listarPedidos, lerPedido, salvarPlano, removerPlano, lerPlano, limitar, ipDe, protocoloValido } from './_lib/orcamento.js';
+import { adminAutorizado, listarPedidos, lerPedido, salvarPlano, removerPlano, lerPlano, lerAnexo, limitar, ipDe, protocoloValido } from './_lib/orcamento.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -13,6 +14,12 @@ export default async function handler(req, res) {
   const protocolo = String(req.query?.protocolo || req.body?.protocolo || '');
   try {
     if (req.method === 'GET') {
+      if (req.query?.anexo !== undefined && req.query?.anexo !== '') {
+        const { buf, nome } = await lerAnexo(protocolo, Number(req.query.anexo));
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', `inline; filename*=UTF-8''${encodeURIComponent(nome)}`);
+        return res.status(200).send(buf);
+      }
       if (req.query?.pdf) {
         const pdf = await lerPlano(protocolo);
         res.setHeader('Content-Type', 'application/pdf');

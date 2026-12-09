@@ -1,5 +1,5 @@
 // POST /api/orcamento — registra um pedido de orçamento e devolve o protocolo.
-import { validarPedido, criarPedido, limitar, ipDe, PRAZO_HORAS, codigoErro, EXIGIR_PROTOCOLO } from './_lib/orcamento.js';
+import { validarPedido, validarAnexos, criarPedido, limitar, ipDe, PRAZO_HORAS, codigoErro, EXIGIR_PROTOCOLO } from './_lib/orcamento.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -13,8 +13,10 @@ export default async function handler(req, res) {
   if (corpo.site) return res.status(200).json({ ok: true }); // campo-isca preenchido por robôs
   const { pedido, erros } = validarPedido(corpo);
   if (erros.length) return res.status(400).json({ erro: 'Revise os campos destacados.', campos: erros });
+  const { anexos, erro: erroAnexo } = validarAnexos(corpo.anexos);
+  if (erroAnexo) return res.status(400).json({ erro: erroAnexo });
   try {
-    const r = await criarPedido(pedido, { ip, agente: req.headers['user-agent'] });
+    const r = await criarPedido(pedido, { ip, agente: req.headers['user-agent'] }, anexos);
     return res.status(201).json({
       protocolo: r.protocolo,
       criadoEm: r.criadoEm,
@@ -27,3 +29,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ erro: 'Não foi possível registrar o pedido agora.', codigo: codigoErro(e) });
   }
 }
+
+export const config = { api: { bodyParser: { sizeLimit: '4.5mb' } } };

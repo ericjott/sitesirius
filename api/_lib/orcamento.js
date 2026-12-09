@@ -18,8 +18,12 @@ export const TECNOLOGIAS = {
   software: 'Software e sistemas web',
   eletronica: 'Eletrônica e firmware',
 };
-const ESTAGIOS = ['ideia', 'conceito', 'prototipo', 'produto'];
-const PRAZOS = ['imediato', '3m', '6m', '12m'];
+const ESTAGIOS = ['ideia', 'conceito', 'prototipo', 'produto', 'existente'];
+const PRAZOS = ['imediato', '3m', '6m', '12m', 'flexivel'];
+const SERVICOS = ['desenvolvimento', 'mvp', 'consultoria', 'arquitetura', 'migracao', 'integracao', 'sustentacao', 'equipe', 'pesquisa', 'hardware', 'seguranca', 'regulatorio', 'treinamento', 'outro'];
+const SETORES = ['industria', 'saude', 'agro', 'energia', 'varejo', 'financeiro', 'logistica', 'governo', 'defesa', 'educacao', 'construcao', 'telecom', 'mineracao', 'automotivo', 'tecnologia', 'servicos', 'pesquisa', 'outro'];
+export const ANEXOS_MAX = 3;
+export const ANEXOS_MAX_BYTES = 2.5 * 1024 * 1024;
 const INVESTIMENTOS = ['ate50', '50a150', '150a500', 'acima500', 'definir'];
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
@@ -32,7 +36,12 @@ export function validarPedido(b = {}) {
     cargo: txt(b.cargo, 120),
     email: txt(b.email, 200).toLowerCase(),
     telefone: txt(b.telefone, 40),
-    tecnologias: Array.isArray(b.tecnologias) ? [...new Set(b.tecnologias.filter((t) => t in TECNOLOGIAS))] : [],
+    // Catálogo aberto: aceita os itens do catálogo e tecnologias digitadas pelo cliente.
+    tecnologias: Array.isArray(b.tecnologias)
+      ? [...new Set(b.tecnologias.map((t) => (typeof t === 'string' ? (TECNOLOGIAS[t] || t).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 80) : '')).filter(Boolean))].slice(0, 40)
+      : [],
+    servicos: Array.isArray(b.servicos) ? [...new Set(b.servicos.filter((s) => SERVICOS.includes(s)))] : [],
+    setor: SETORES.includes(b.setor) ? b.setor : '',
     titulo: txt(b.titulo, 160),
     descricao: txt(b.descricao, 5000),
     estagio: ESTAGIOS.includes(b.estagio) ? b.estagio : '',
@@ -50,6 +59,23 @@ export function validarPedido(b = {}) {
   return { pedido: p, erros };
 }
 
+// Anexos enviados pelo cliente: até 3 PDFs, 2,5 MB no total.
+export function validarAnexos(lista) {
+  if (!Array.isArray(lista) || !lista.length) return { anexos: [], erro: '' };
+  if (lista.length > ANEXOS_MAX) return { anexos: [], erro: 'No máximo 3 anexos.' };
+  const anexos = [];
+  let total = 0;
+  for (const a of lista) {
+    const buf = Buffer.from(String(a?.base64 || ''), 'base64');
+    total += buf.length;
+    if (!buf.length || buf.subarray(0, 5).toString('latin1') !== '%PDF-') return { anexos: [], erro: 'Os anexos devem ser arquivos PDF.' };
+    if (total > ANEXOS_MAX_BYTES) return { anexos: [], erro: 'Os anexos passam de 2,5 MB no total.' };
+    const nome = String(a?.nome || 'anexo.pdf').replace(/[\u0000-\u001f\\/:*?"<>|]/g, '_').slice(0, 120) || 'anexo.pdf';
+    anexos.push({ nome, buf });
+  }
+  return { anexos, erro: '' };
+}
+
 function novoProtocolo() {
   const d = new Date();
   const data = d.toISOString().slice(2, 10).replace(/-/g, '');
@@ -60,10 +86,20 @@ function novoProtocolo() {
 
 const chavePedido = (protocolo) => `orcamentos/${protocolo}.json`;
 const chavePlano = (protocolo) => `planos/${protocolo}.pdf`;
+const chaveAnexo = (protocolo, i) => `anexos/${protocolo}/${i}.pdf`;
+
+export async function lerAnexo(protocolo, i) {
+  const pedido = await lerPedido(protocolo);
+  const meta = pedido?.anexos?.[i];
+  if (!meta) { const e = new Error('Anexo não encontrado.'); e.code = 'ENOENT'; throw e; }
+  const buf = await A.ler(chaveAnexo(protocolo, i));
+  if (!buf) { const e = new Error('Anexo não encontrado.'); e.code = 'ENOENT'; throw e; }
+  return { buf, nome: meta.nome };
+}
 const PROTOCOLO = /^SD-\d{6}-[A-Z2-9]{5}$/;
 export const protocoloValido = (p) => typeof p === 'string' && PROTOCOLO.test(p);
 
-export async function criarPedido(pedido, meta = {}) {
+export async function criarPedido(pedido, meta = {}, anexos = []) {
   let protocolo;
   do { protocolo = novoProtocolo(); } while (await A.ler(chavePedido(protocolo)));
   const agora = new Date();
@@ -74,8 +110,13 @@ export async function criarPedido(pedido, meta = {}) {
     previstoAte: new Date(agora.getTime() + PRAZO_HORAS * 3600e3).toISOString(),
     status: 'recebido',
     plano: null,
+    anexos: [],
     origem: { ip: meta.ip || '', agente: (meta.agente || '').slice(0, 200) },
   };
+  for (const [i, a] of anexos.entries()) {
+    await A.gravar(chaveAnexo(protocolo, i), a.buf, 'application/pdf');
+    registro.anexos.push({ nome: a.nome, bytes: a.buf.length, sha256: crypto.createHash('sha256').update(a.buf).digest('hex') });
+  }
   await A.gravarJSON(chavePedido(protocolo), registro);
   return registro;
 }
