@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>Painel de orçamentos | Sirius Dynamics</title>
+    <link rel="stylesheet" href="styles/orcamento.css?v=3" />
+    <style>
+      .ad { margin: 0 auto; max-width: 1240px; padding: 2.5rem clamp(1.25rem,5vw,4rem) 5rem; }
+      .ad h1 { font-size: clamp(2rem,4vw,3rem); font-weight: 600; letter-spacing: -.035em; margin: 0 0 .4rem; }
+      .ad-login { margin: 4rem auto; max-width: 420px; }
+      .ad-login h1 { font-size: 1.8rem; }
+      .ad-bar { align-items: end; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-bottom: 1.6rem; }
+      .ad-stats { display: flex; gap: .6rem; }
+      .ad-stat { background: var(--panel); border-radius: 14px; min-width: 7.5rem; padding: .8rem 1rem; }
+      .ad-stat b { display: block; font: 600 1.5rem var(--mono); }
+      .ad-stat span { color: var(--mute); font-size: .8rem; }
+      .ad-filter { display: flex; gap: .6rem; }
+      .ad-filter input { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; min-width: 16rem; padding: .6rem 1rem; }
+      .ad-list { display: grid; gap: .8rem; }
+      .ad-item { background: #fff; border: 1px solid var(--line); border-radius: 18px; display: grid; gap: 1rem 1.5rem; grid-template-columns: 1.1fr 1.4fr auto; padding: 1.2rem 1.3rem; }
+      .ad-item h3 { font-size: 1.02rem; margin: .25rem 0 .2rem; }
+      .ad-item p { color: var(--mute); font-size: .86rem; margin: 0; }
+      .ad-proto { font: 600 .8rem var(--mono); }
+      .ad-chip { border-radius: 99px; display: inline-block; font: 600 .66rem var(--mono); margin-left: .4rem; padding: .18rem .5rem; text-transform: uppercase; vertical-align: 1px; }
+      .ad-chip.pronto { background: rgba(26,127,55,.1); color: var(--green); }
+      .ad-chip.recebido { background: rgba(178,80,0,.1); color: var(--amber); }
+      .ad-chip.atrasado { background: rgba(215,0,21,.08); color: var(--red); }
+      .ad-desc { color: var(--ink-2); font-size: .88rem; line-height: 1.5; max-height: 6.5em; overflow: hidden; white-space: pre-wrap; }
+      .ad-desc.open { max-height: none; }
+      .ad-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+      .ad-tags span { background: var(--panel); border-radius: 6px; font-size: .74rem; padding: .15rem .45rem; }
+      .ad-act { align-content: start; display: grid; gap: .45rem; justify-items: stretch; min-width: 11rem; }
+      .ad-act label.oc-btn { cursor: pointer; }
+      .ad-act input[type=file] { display: none; }
+      .ad-empty { color: var(--mute); padding: 3rem 0; text-align: center; }
+      .ad-more { background: none; border: 0; color: var(--blue-2); cursor: pointer; font-size: .82rem; padding: .3rem 0 0; }
+      @media (max-width: 900px) { .ad-item { grid-template-columns: 1fr; } .ad-act { grid-auto-flow: column; justify-content: start; } }
+    </style>
+  </head>
+  <body class="oc">
+    <header class="oc-top">
+      <a class="oc-brand" href="index.html">Sirius Dynamics <span>Technology</span></a>
+      <nav><a href="orcamento.html">Página do cliente</a><a href="#" id="ad-sair" hidden>Sair</a></nav>
+    </header>
+
+    <main class="ad">
+      <form class="oc-card ad-login" id="ad-login">
+        <p class="oc-kicker">Acesso restrito</p>
+        <h1>Painel de orçamentos</h1>
+        <label class="oc-field" style="margin-top:1.2rem"><span>Senha</span><input type="password" name="senha" autocomplete="current-password" required /></label>
+        <p class="oc-error" id="ad-login-err" role="alert"></p>
+        <div class="oc-nav"><button class="oc-btn" type="submit">Entrar</button></div>
+      </form>
+
+      <section id="ad-app" hidden>
+        <div class="ad-bar">
+          <div>
+            <p class="oc-kicker">Orçamentos</p>
+            <h1>Pedidos recebidos</h1>
+          </div>
+          <div class="ad-stats" id="ad-stats"></div>
+        </div>
+        <div class="ad-bar">
+          <div class="ad-filter">
+            <input type="search" id="ad-busca" placeholder="Buscar por protocolo, nome, empresa ou e-mail" />
+            <button class="oc-btn oc-btn-ghost oc-btn-sm" type="button" id="ad-reload">Atualizar</button>
+          </div>
+        </div>
+        <div class="ad-list" id="ad-list"></div>
+      </section>
+    </main>
+    <div class="oc-toast" id="oc-toast" role="status" aria-live="polite"></div>
+
+    <script>
+    (() => {
+      'use strict';
+      const $ = (s) => document.querySelector(s);
+      const TECH = { prototipos: 'P&D e protótipos', ia: 'IA e agentes', simulacao: 'Simulação ANSYS', uav: 'UAV / drones', visao: 'Visão computacional', medico: 'Tecnologia médica', software: 'Software e web', eletronica: 'Eletrônica e firmware' };
+      const ROT = { estagio: { ideia: 'Ideia', conceito: 'Conceito', prototipo: 'Protótipo', produto: 'Produto' }, prazo: { imediato: 'Imediato', '3m': 'Até 3 meses', '6m': 'Até 6 meses', '12m': 'Até 12 meses' }, investimento: { ate50: 'Até R$ 50 mil', '50a150': 'R$ 50–150 mil', '150a500': 'R$ 150–500 mil', acima500: 'Acima de R$ 500 mil', definir: 'A definir' } };
+      let senha = sessionStorage.getItem('sirius_admin') || '';
+      let pedidos = [];
+      const toast = (m) => { const t = $('#oc-toast'); t.textContent = m; t.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('is-on'), 2600); };
+      const fmt = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const api = (q = '', opt = {}) => fetch('/api/admin-orcamentos' + q, { ...opt, headers: { 'X-Admin-Senha': senha, ...(opt.headers || {}) } });
+
+      async function carregar() {
+        const r = await api();
+        if (r.status === 401) { sair(); $('#ad-login-err').textContent = 'Senha inválida.'; return; }
+        const j = await r.json();
+        pedidos = j.pedidos || [];
+        $('#ad-login').hidden = true; $('#ad-app').hidden = false; $('#ad-sair').hidden = false;
+        render();
+      }
+      function sair() { senha = ''; sessionStorage.removeItem('sirius_admin'); $('#ad-login').hidden = false; $('#ad-app').hidden = true; $('#ad-sair').hidden = true; }
+
+      function el(tag, attrs = {}, ...filhos) {
+        const e = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+        filhos.flat().forEach((f) => f != null && e.append(f));
+        return e;
+      }
+
+      function render() {
+        const q = $('#ad-busca').value.trim().toLowerCase();
+        const lista = pedidos.filter((p) => !q || [p.protocolo, p.nome, p.empresa, p.email, p.titulo].join(' ').toLowerCase().includes(q));
+        const pend = pedidos.filter((p) => !p.plano).length;
+        const atras = pedidos.filter((p) => !p.plano && new Date(p.previstoAte) < Date.now()).length;
+        $('#ad-stats').replaceChildren(
+          el('div', { class: 'ad-stat' }, el('b', {}, String(pedidos.length)), el('span', {}, 'pedidos')),
+          el('div', { class: 'ad-stat' }, el('b', {}, String(pend)), el('span', {}, 'aguardando PDF')),
+          el('div', { class: 'ad-stat' }, el('b', {}, String(atras)), el('span', {}, 'fora do prazo')),
+        );
+        const box = $('#ad-list');
+        if (!lista.length) { box.replaceChildren(el('p', { class: 'ad-empty' }, pedidos.length ? 'Nenhum pedido corresponde à busca.' : 'Nenhum pedido recebido ainda.')); return; }
+        box.replaceChildren(...lista.map(item));
+      }
+
+      function item(p) {
+        const atrasado = !p.plano && new Date(p.previstoAte) < Date.now();
+        const chip = p.plano ? el('span', { class: 'ad-chip pronto' }, 'PDF publicado') : el('span', { class: 'ad-chip ' + (atrasado ? 'atrasado' : 'recebido') }, atrasado ? 'Fora do prazo' : 'Aguardando PDF');
+        const desc = el('div', { class: 'ad-desc' }, p.descricao);
+        const arquivo = el('input', { type: 'file', accept: 'application/pdf', onchange: (e) => enviar(p, e.target.files[0]) });
+        const acoes = [el('label', { class: 'oc-btn oc-btn-sm' }, p.plano ? 'Substituir PDF' : 'Anexar PDF', arquivo)];
+        if (p.plano) {
+          acoes.push(el('button', { class: 'oc-btn oc-btn-ghost oc-btn-sm', type: 'button', onclick: () => ver(p) }, 'Ver PDF'));
+          acoes.push(el('button', { class: 'oc-btn oc-btn-ghost oc-btn-sm', type: 'button', onclick: () => remover(p) }, 'Remover PDF'));
+        }
+        acoes.push(el('a', { class: 'oc-btn oc-btn-ghost oc-btn-sm', href: 'mailto:' + p.email + '?subject=' + encodeURIComponent('Seu plano de projeto — ' + p.protocolo) }, 'Responder e-mail'));
+        return el('article', { class: 'ad-item' },
+          el('div', {},
+            el('span', { class: 'ad-proto' }, p.protocolo), chip,
+            el('h3', {}, p.titulo || 'Sem título'),
+            el('p', {}, [p.nome, p.cargo, p.empresa].filter(Boolean).join(' · ')),
+            el('p', {}, p.email + (p.telefone ? ' · ' + p.telefone : '')),
+            el('p', {}, 'Recebido ' + fmt(p.criadoEm) + ' · prazo ' + fmt(p.previstoAte)),
+            p.plano ? el('p', {}, 'PDF: ' + p.plano.nome + ' · ' + Math.round(p.plano.bytes / 1024) + ' KB · ' + fmt(p.plano.enviadoEm)) : null,
+          ),
+          el('div', {},
+            desc,
+            p.descricao.length > 280 ? el('button', { class: 'ad-more', type: 'button', onclick: (e) => { desc.classList.toggle('open'); e.target.textContent = desc.classList.contains('open') ? 'Mostrar menos' : 'Mostrar tudo'; } }, 'Mostrar tudo') : null,
+            el('div', { class: 'ad-tags' },
+              p.tecnologias.map((t) => el('span', {}, TECH[t] || t)),
+              p.estagio ? el('span', {}, ROT.estagio[p.estagio]) : null,
+              p.prazo ? el('span', {}, ROT.prazo[p.prazo]) : null,
+              p.investimento ? el('span', {}, ROT.investimento[p.investimento]) : null,
+              p.nda ? el('span', {}, 'NDA') : null),
+          ),
+          el('div', { class: 'ad-act' }, acoes),
+        );
+      }
+
+      async function enviar(p, arq) {
+        if (!arq) return;
+        if (arq.type !== 'application/pdf') return toast('Escolha um arquivo PDF.');
+        if (arq.size > 3 * 1024 * 1024) return toast('O PDF deve ter no máximo 3 MB.');
+        const b64 = await new Promise((ok, falha) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = falha; fr.readAsDataURL(arq); });
+        toast('Enviando PDF…');
+        const r = await api('', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ protocolo: p.protocolo, nome: arq.name, pdfBase64: b64 }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) return toast(j.erro || 'Falha ao enviar.');
+        toast('PDF publicado para ' + p.protocolo);
+        carregar();
+      }
+      async function ver(p) {
+        const r = await api('?pdf=1&protocolo=' + encodeURIComponent(p.protocolo));
+        if (!r.ok) return toast('PDF não encontrado.');
+        window.open(URL.createObjectURL(await r.blob()), '_blank', 'noopener');
+      }
+      async function remover(p) {
+        if (!confirm('Remover o PDF de ' + p.protocolo + '? O cliente deixará de vê-lo.')) return;
+        const r = await api('?protocolo=' + encodeURIComponent(p.protocolo), { method: 'DELETE' });
+        toast(r.ok ? 'PDF removido.' : 'Falha ao remover.');
+        carregar();
+      }
+
+      $('#ad-login').addEventListener('submit', (e) => { e.preventDefault(); senha = e.target.senha.value; sessionStorage.setItem('sirius_admin', senha); $('#ad-login-err').textContent = ''; carregar(); });
+      $('#ad-sair').addEventListener('click', (e) => { e.preventDefault(); sair(); });
+      $('#ad-busca').addEventListener('input', render);
+      $('#ad-reload').addEventListener('click', carregar);
+      if (senha) carregar();
+    })();
+    </script>
+  </body>
+</html>

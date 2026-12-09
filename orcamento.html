@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" /><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <title>Orçamento técnico | Sirius Dynamics</title>
+    <meta name="description" content="Solicite um orçamento técnico à Sirius Dynamics: descreva o desafio, escolha as tecnologias e receba o plano do projeto em PDF em até 24 horas." />
+    <meta name="robots" content="index,follow" />
+    <link rel="stylesheet" href="styles/orcamento.css?v=3" />
+        <!-- i18n:alternates --><link rel="alternate" hreflang="pt-BR" href="https://www.siriusdynamics.com.br/orcamento.html" /><link rel="alternate" hreflang="en" href="https://www.siriusdynamics.com.br/en/quote.html" /><link rel="alternate" hreflang="x-default" href="https://www.siriusdynamics.com.br/en/quote.html" /><!-- /i18n:alternates -->
+  </head>
+  <body class="oc">
+    <header class="oc-top">
+      <a class="oc-brand" href="index.html">Sirius Dynamics <span>Technology</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="solucoes.html">Soluções</a>
+        <a href="projetos.html">Projetos</a>
+        <a href="#acesso" data-go="acesso">Acessar meu plano</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="oc-hero">
+        <p class="oc-kicker"><span class="oc-dot" aria-hidden="true"></span>Orçamento técnico · plano em até 24 h</p>
+        <h1>Descreva o desafio.<br /><em>Receba o plano do projeto.</em></h1>
+        <p class="oc-sub">Preencha os dados, escolha as tecnologias e descreva o que precisa ser resolvido. Nossa engenharia analisa o pedido e publica aqui um plano técnico em PDF, com escopo, etapas, prazos e investimento.</p>
+        <div class="oc-seg" role="tablist" aria-label="Escolha a ação">
+          <button type="button" role="tab" id="tab-novo" aria-controls="painel-novo" aria-selected="true" data-go="novo">Novo orçamento</button>
+          <button type="button" role="tab" id="tab-acesso" aria-controls="painel-acesso" aria-selected="false" data-go="acesso">Acessar meu plano</button>
+          <span class="oc-seg-thumb" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- ============ NOVO ORÇAMENTO ============ -->
+      <section class="oc-work" id="painel-novo" role="tabpanel" aria-labelledby="tab-novo">
+        <div class="oc-form-col">
+          <ol class="oc-steps" aria-label="Etapas">
+            <li class="is-on"><b>01</b><span>Contato</span></li>
+            <li><b>02</b><span>Tecnologia</span></li>
+            <li><b>03</b><span>Escopo</span></li>
+            <li><b>04</b><span>Revisão</span></li>
+          </ol>
+          <div class="oc-progress" aria-hidden="true"><i></i></div>
+
+          <form class="oc-card" id="oc-form" novalidate>
+            <input class="oc-hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <fieldset class="oc-step is-on" data-step="1">
+              <legend><span>01</span>Quem está solicitando</legend>
+              <div class="oc-grid2">
+                <label class="oc-field"><span>Nome completo</span><input name="nome" autocomplete="name" required minlength="2" placeholder="Seu nome" /></label>
+                <label class="oc-field"><span>Empresa ou instituição</span><input name="empresa" autocomplete="organization" placeholder="Nome da organização" /></label>
+                <label class="oc-field"><span>Cargo</span><input name="cargo" autocomplete="organization-title" placeholder="Ex.: Diretor de P&amp;D" /></label>
+                <label class="oc-field"><span>Telefone / WhatsApp <small>(opcional)</small></span><input name="telefone" type="tel" autocomplete="tel" placeholder="+55 (00) 00000-0000" /></label>
+                <label class="oc-field oc-span2"><span>E-mail profissional</span><input name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com.br" /><em class="oc-hint">Será usado, junto com o protocolo, para acessar o plano.</em></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="oc-step" data-step="2">
+              <legend><span>02</span>Que tecnologia o projeto envolve?</legend>
+              <p class="oc-help">Selecione uma ou mais áreas.</p>
+              <div class="oc-tech" id="oc-tech">
+                <label><input type="checkbox" name="tecnologias" value="prototipos" /><span><code>rnd.prototype</code><b>P&amp;D e protótipos integrados</b><small>Hardware, mecânica, firmware e testes em um único fluxo.</small></span></label>
+                <label><input type="checkbox" name="tecnologias" value="ia" /><span><code>ai.agents</code><b>Inteligência artificial e agentes</b><small>LLMs, RAG, agentes e modelos preditivos.</small></span></label>
+                <label><input type="checkbox" name="tecnologias" value="simulacao" /><span><code>sim.fea_cfd</code><b>Simulação ANSYS</b><small>Estrutural, fluidos, térmica e multifísica.</small></span></label>
+                <label><input type="checkbox" name="tecnologias" value="uav" /><span><code>uav.platform</code><b>UAV / drones</b><small>Configuração, integração e ensaio de aeronaves.</small></span></label>
+                <label><input type="checkbox" name="tecnologias" value="visao" /><span><code>cv.edge</code><b>Visão computacional</b><small>Inspeção, detecção e processamento embarcado.</small></span></label>
+                <label><input type="checkbox" name="tecnologias" value="medico" /><span><code>med.imaging</code><b>Tecnologia médica</b><small>Endoscopia, captura de vídeo e software clínico.</small></span></label>
+                <label><input type="checkbox" name="tecnologias" value="software" /><span><code>sw.platform</code><b>Software e sistemas web</b><small>Aplicações, integrações e painéis.</small></span></label>
+                <label><input type="checkbox" name="tecnologias" value="eletronica" /><span><code>hw.firmware</code><b>Eletrônica e firmware</b><small>Placas, sensores, comunicação e controle.</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="oc-step" data-step="3">
+              <legend><span>03</span>Escopo do projeto</legend>
+              <label class="oc-field"><span>Título do projeto</span><input name="titulo" maxlength="160" placeholder="Ex.: Sistema de inspeção visual para linha de montagem" /></label>
+              <label class="oc-field"><span>Descreva o desafio</span><textarea name="descricao" rows="6" required minlength="20" maxlength="5000" placeholder="Contexto, problema, requisitos conhecidos, restrições e o resultado esperado."></textarea><em class="oc-hint"><span id="oc-count">0</span> / 5000 caracteres · mínimo 20</em></label>
+              <div class="oc-choice">
+                <span class="oc-choice-l">Estágio atual</span>
+                <div class="oc-pills" data-name="estagio">
+                  <label><input type="radio" name="estagio" value="ideia" /><span>Ideia</span></label>
+                  <label><input type="radio" name="estagio" value="conceito" /><span>Conceito</span></label>
+                  <label><input type="radio" name="estagio" value="prototipo" /><span>Protótipo</span></label>
+                  <label><input type="radio" name="estagio" value="produto" /><span>Produto</span></label>
+                </div>
+              </div>
+              <div class="oc-choice">
+                <span class="oc-choice-l">Prazo desejado</span>
+                <div class="oc-pills" data-name="prazo">
+                  <label><input type="radio" name="prazo" value="imediato" /><span>Imediato</span></label>
+                  <label><input type="radio" name="prazo" value="3m" /><span>Até 3 meses</span></label>
+                  <label><input type="radio" name="prazo" value="6m" /><span>Até 6 meses</span></label>
+                  <label><input type="radio" name="prazo" value="12m" /><span>Até 12 meses</span></label>
+                </div>
+              </div>
+              <div class="oc-choice">
+                <span class="oc-choice-l">Faixa de investimento</span>
+                <div class="oc-pills" data-name="investimento">
+                  <label><input type="radio" name="investimento" value="ate50" /><span>Até R$ 50 mil</span></label>
+                  <label><input type="radio" name="investimento" value="50a150" /><span>R$ 50–150 mil</span></label>
+                  <label><input type="radio" name="investimento" value="150a500" /><span>R$ 150–500 mil</span></label>
+                  <label><input type="radio" name="investimento" value="acima500" /><span>Acima de R$ 500 mil</span></label>
+                  <label><input type="radio" name="investimento" value="definir" /><span>A definir</span></label>
+                </div>
+              </div>
+              <label class="oc-switch"><input type="checkbox" name="nda" /><span class="oc-switch-ui" aria-hidden="true"></span><span>O projeto exige acordo de confidencialidade (NDA) antes do detalhamento</span></label>
+            </fieldset>
+
+            <fieldset class="oc-step" data-step="4">
+              <legend><span>04</span>Revise e envie</legend>
+              <dl class="oc-review" id="oc-review"></dl>
+              <label class="oc-check"><input type="checkbox" name="consentimento" required /><span>Autorizo a Sirius Dynamics a usar estes dados para analisar o pedido e entrar em contato, conforme a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+            </fieldset>
+
+            <p class="oc-error" id="oc-error" role="alert"></p>
+            <div class="oc-nav">
+              <button type="button" class="oc-btn oc-btn-ghost" id="oc-back" hidden>Voltar</button>
+              <button type="button" class="oc-btn" id="oc-next">Continuar <span aria-hidden="true">→</span></button>
+              <button type="submit" class="oc-btn" id="oc-submit" hidden>Enviar pedido <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+
+          <div class="oc-card oc-done" id="oc-done" hidden tabindex="-1">
+            <div class="oc-done-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg></div>
+            <p class="oc-kicker">Pedido registrado</p>
+            <h2>Seu plano estará disponível em até 24 horas.</h2>
+            <p class="oc-sub">Guarde o protocolo. Para abrir o plano, volte a esta página e informe o e-mail usado no pedido junto com o protocolo.</p>
+            <div class="oc-proto">
+              <div><span>Protocolo</span><strong id="oc-proto">—</strong></div>
+              <button type="button" class="oc-btn oc-btn-ghost oc-btn-sm" id="oc-copy">Copiar</button>
+            </div>
+            <ol class="oc-timeline" id="oc-timeline">
+              <li class="is-done"><b>Recebido</b><span id="oc-t1">—</span></li>
+              <li class="is-active"><b>Análise técnica</b><span>Engenharia Sirius</span></li>
+              <li><b>Plano em PDF</b><span id="oc-t3">—</span></li>
+            </ol>
+            <div class="oc-nav">
+              <button type="button" class="oc-btn" data-go="acesso">Ir para Acessar meu plano <span aria-hidden="true">→</span></button>
+              <button type="button" class="oc-btn oc-btn-ghost" id="oc-new">Novo pedido</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="oc-spec" aria-label="Pré-visualização do pedido">
+          <div class="oc-term">
+            <div class="oc-term-bar"><i></i><i></i><i></i><span>orcamento.json</span><em id="oc-state">rascunho</em></div>
+            <pre class="oc-code" id="oc-code" aria-live="off"></pre>
+          </div>
+          <div class="oc-pipe">
+            <p class="oc-pipe-h">Fluxo do pedido</p>
+            <ol>
+              <li><code>POST</code><span>Pedido registrado com protocolo</span></li>
+              <li><code>REVIEW</code><span>Análise técnica pela engenharia</span></li>
+              <li><code>PDF</code><span>Plano publicado em até 24 h</span></li>
+              <li><code>GET</code><span>Acesso com e-mail e protocolo</span></li>
+            </ol>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ============ ACESSAR PLANO ============ -->
+      <section class="oc-access" id="painel-acesso" role="tabpanel" aria-labelledby="tab-acesso" hidden>
+        <form class="oc-card oc-access-form" id="oc-access" novalidate>
+          <div>
+            <p class="oc-kicker">Área do cliente</p>
+            <h2>Acesse o plano do seu projeto.</h2>
+            <p class="oc-sub">Informe o e-mail usado no pedido e o protocolo recebido.</p>
+          </div>
+          <div class="oc-access-fields">
+            <label class="oc-field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com.br" /></label>
+            <label class="oc-field" id="oc-proto-field"><span>Protocolo</span><input name="protocolo" required autocapitalize="characters" spellcheck="false" placeholder="SD-000000-XXXXX" class="oc-mono" /></label>
+            <button type="submit" class="oc-btn">Abrir plano <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="oc-error" id="oc-access-error" role="alert"></p>
+        </form>
+
+        <div class="oc-card oc-wait" id="oc-wait" hidden>
+          <div class="oc-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="oc-ring-bg" /><circle cx="60" cy="60" r="52" class="oc-ring-fg" id="oc-ring" /></svg><strong id="oc-left">—</strong></div>
+          <div>
+            <p class="oc-kicker">Em preparação</p>
+            <h2>A engenharia está montando o seu plano.</h2>
+            <p class="oc-sub" id="oc-wait-txt">—</p>
+          </div>
+        </div>
+
+        <div class="oc-viewer" id="oc-viewer" hidden>
+          <div class="oc-viewer-bar">
+            <div class="oc-viewer-id"><span class="oc-file" aria-hidden="true">PDF</span><div><strong id="oc-v-title">Plano do projeto</strong><small id="oc-v-meta">—</small></div></div>
+            <div class="oc-viewer-act">
+              <a class="oc-btn oc-btn-ghost oc-btn-sm" id="oc-v-open" target="_blank" rel="noopener">Abrir em nova aba</a>
+              <a class="oc-btn oc-btn-sm" id="oc-v-down" download>Baixar PDF</a>
+            </div>
+          </div>
+          <iframe id="oc-v-frame" title="Plano do projeto em PDF"></iframe>
+          <p class="oc-viewer-foot"><span>SHA-256</span><code id="oc-v-hash">—</code></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="oc-foot">
+      <span>Sirius Dynamics Technology · Paraná, Brasil</span>
+      <span>Dúvidas: <a href="mailto:eric@siriusdynamics.com.br">eric@siriusdynamics.com.br</a></span>
+    </footer>
+
+    <div class="oc-toast" id="oc-toast" role="status" aria-live="polite"></div>
+    <script src="scripts/orcamento.js?v=2" defer></script>
+  <!-- i18n:switch --><style>.lang-switch{background:rgba(10,12,16,.86);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-left:0;border-radius:0 10px 10px 0;display:flex;flex-direction:column;font:600 11px/1 system-ui,-apple-system,Segoe UI,sans-serif;gap:2px;left:0;letter-spacing:.08em;padding:4px;position:fixed;top:50%;transform:translateY(-50%);z-index:10001}.lang-switch a,.lang-switch span{border-radius:7px;color:#fff;padding:8px 7px;text-align:center;text-decoration:none}.lang-switch span{background:#fff;color:#0a0c10}.lang-switch a:hover,.lang-switch a:focus-visible{background:rgba(255,255,255,.18)}@media(max-width:760px){.lang-switch{border-left:1px solid rgba(255,255,255,.22);border-radius:999px;bottom:16px;flex-direction:row;left:16px;top:auto;transform:none}.lang-switch a,.lang-switch span{border-radius:999px;padding:8px 10px}}</style><nav class="lang-switch" aria-label="Idioma"><span aria-current="true">PT</span><a href="/en/quote.html?lang=en" hreflang="en" lang="en" title="View in English">EN</a></nav><!-- /i18n:switch -->
+</body>
+</html>

@@ -13,5 +13,6 @@ export default {
   "modulos-captura-video-usb.html": "/en/usb-video-capture-modules.html",
   "privacidade.html": "/en/privacy.html",
   "termos-de-uso.html": "/en/terms-of-use.html",
-  "nexus-v.html": "/en/nexus-v.html"
+  "nexus-v.html": "/en/nexus-v.html",
+  "orcamento.html": "/en/quote.html"
 };

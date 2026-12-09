@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin-orcamentos.html
+Disallow: /api/
 
 Sitemap: https://www.siriusdynamics.com.br/sitemap.xml

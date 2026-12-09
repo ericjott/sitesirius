@@ -3,3 +3,7 @@ i18n/__pycache__
 i18n/en.json
 i18n/en-extra.json
 i18n/routes.json
+.data
+.env.local
+dev-server.js
+.env.example
