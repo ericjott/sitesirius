@@ -196,7 +196,7 @@
       const r = await fetch('/api/orcamento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) {
-        err.textContent = (EN ? T.falhaEnvio : j.erro || T.falhaEnvio);
+        err.textContent = (EN ? T.falhaEnvio : j.erro || T.falhaEnvio) + (j.codigo ? ` (${j.codigo})` : '');
         (j.campos || []).forEach((c) => form.elements[c] && marcar(form.elements[c], true));
         return;
       }

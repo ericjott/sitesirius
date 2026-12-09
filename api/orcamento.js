@@ -1,5 +1,5 @@
 // POST /api/orcamento — registra um pedido de orçamento e devolve o protocolo.
-import { validarPedido, criarPedido, limitar, ipDe, PRAZO_HORAS, EXIGIR_PROTOCOLO } from './_lib/orcamento.js';
+import { validarPedido, criarPedido, limitar, ipDe, PRAZO_HORAS, codigoErro, EXIGIR_PROTOCOLO } from './_lib/orcamento.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -24,6 +24,6 @@ export default async function handler(req, res) {
     });
   } catch (e) {
     console.error('orcamento:', e);
-    return res.status(500).json({ erro: 'Não foi possível registrar o pedido agora.' });
+    return res.status(500).json({ erro: 'Não foi possível registrar o pedido agora.', codigo: codigoErro(e) });
   }
 }

@@ -183,3 +183,12 @@ export const resumoPublico = (p) => ({
   status: p.status,
   plano: p.plano ? { nome: p.plano.nome, bytes: p.plano.bytes, sha256: p.plano.sha256, enviadoEm: p.plano.enviadoEm } : null,
 });
+
+// Código de diagnóstico seguro (sem segredos) para erros de infraestrutura.
+export function codigoErro(e) {
+  const nome = String(e?.name || '');
+  const msg = String(e?.message || '');
+  if (msg.startsWith('Armazenamento não configurado')) return 'ARMAZENAMENTO_NAO_CONFIGURADO';
+  if (/^Blob/.test(nome) || /blob/i.test(msg)) return (nome || 'BlobError') + ': ' + msg.replace(/vercel_blob_rw_[A-Za-z0-9_]+/g, '***').slice(0, 160);
+  return 'ERRO_INTERNO';
+}
