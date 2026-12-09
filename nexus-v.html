@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Nexus V: arquitetura de uma plataforma modular de videoendoscopia flexível sem fio, com transmissão em 2,4 GHz, receptor USB Video Class (UVC) e integração nativa ao Visus Pro Web. Artigo técnico da Sirius Dynamics." />
+    <title>Nexus V — Plataforma modular de videoendoscopia sem fio | Sirius Dynamics</title>
+    <link rel="canonical" href="https://www.siriusdynamics.com.br/nexus-v.html" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Sirius Dynamics Technology" />
+    <meta property="og:url" content="https://www.siriusdynamics.com.br/nexus-v.html" />
+    <meta property="og:title" content="Nexus V — plataforma modular de videoendoscopia sem fio" />
+    <meta property="og:description" content="Arquitetura, receptor USB UVC sem fio, mecanismo de deflexão, análise dimensional de 61 endoscópios e integração ao Visus Pro Web." />
+    <meta property="og:image" content="https://www.siriusdynamics.com.br/assets/nexus-v-sistema-operando.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="styles/nexus-v.css?v=2" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P0JT8XQRD7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-P0JT8XQRD7');
+    </script>
+                                <!-- i18n:alternates --><link rel="alternate" hreflang="pt-BR" href="https://www.siriusdynamics.com.br/nexus-v.html" /><link rel="alternate" hreflang="en" href="https://www.siriusdynamics.com.br/en/nexus-v.html" /><link rel="alternate" hreflang="x-default" href="https://www.siriusdynamics.com.br/en/nexus-v.html" /><!-- /i18n:alternates -->
+  </head>
+  <body class="nx">
+    <header class="nx-nav">
+      <div class="nx-nav-in">
+        <a class="nx-brand" href="index.html">Sirius Dynamics <span>Technology</span></a>
+        <nav aria-label="Navegação principal">
+          <a href="projetos.html">Projetos</a>
+          <a href="#arquitetura">Arquitetura</a>
+          <a href="#receptor">Receptor</a>
+          <a href="#dimensional">Análise dimensional</a>
+          <a href="visus-medical-suite.html">Visus</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <article>
+        <header class="nx-head">
+          <span class="nx-kicker">Artigo técnico · Projeto de P&amp;D</span>
+          <h1>Nexus V: plataforma modular de videoendoscopia flexível sem fio</h1>
+          <p class="nx-subtitle">Arquitetura de sistema, enlace de vídeo USB UVC sem fio e integração com o Visus Pro Web</p>
+          <div class="nx-meta">
+            <span><strong>Sirius Dynamics Technology</strong> · Engenharia de P&amp;D</span>
+            <span>Incubada na Intec / Tecpar</span>
+            <span>Revisão: dezembro de 2026</span>
+          </div>
+        </header>
+
+        <figure class="nx-hero-fig">
+          <img src="assets/nexus-v-sistema-operando.webp" width="1600" height="1200" alt="Sistema Nexus V em operação: empunhadura com módulo universal acoplado e sonda flexível iluminada; receptor conectado ao notebook com o Visus Pro Web aberto" />
+          <figcaption><strong>Figura 1.</strong> Protótipo funcional do sistema. Empunhadura com módulo universal acoplado (à esquerda), sonda flexível com iluminação distal ativa e receptor conectado ao computador por USB; o Visus Pro Web é executado no navegador.</figcaption>
+        </figure>
+
+        <section class="nx-abstract" aria-labelledby="resumo">
+          <h2 id="resumo">Resumo</h2>
+          <p>Este trabalho descreve a arquitetura do Nexus V, uma plataforma de videoendoscopia flexível em que uma única unidade eletrônica — o módulo universal — atende a sondas intercambiáveis dedicadas a diferentes especialidades. A imagem do sensor distal é transmitida por enlace sem fio de 2,4 GHz a um receptor que se apresenta ao computador como um dispositivo USB Video Class (UVC), dispensando drivers proprietários e permitindo que o Visus Pro Web, executado no navegador, adquira, analise e documente o exame. São apresentados o encadeamento do sinal, o mecanismo de deflexão por tendões antagônicos, o protocolo de conexão, a análise dimensional comparativa com 61 endoscópios comerciais de quatro fabricantes e os resultados preliminares de bancada. A sonda de referência (Ø 3,4 mm × 350 mm, deflexão 180°/180°) apresentou maior compatibilidade geométrica com a otorrinolaringologia diagnóstica (índice 95/100), seguida da telescopia e da histeroscopia ginecológicas.</p>
+          <p class="nx-keywords"><strong>Palavras-chave:</strong> videoendoscopia flexível; USB Video Class; transmissão sem fio; arquitetura modular; atuação por tendões; documentação clínica.</p>
+        </section>
+
+        <nav class="nx-toc" aria-label="Sumário">
+          <h2>Sumário</h2>
+          <ol>
+            <li><a href="#introducao">Introdução</a></li>
+            <li><a href="#arquitetura">Arquitetura do sistema</a></li>
+            <li><a href="#sonda">Sonda e mecanismo de deflexão</a></li>
+            <li><a href="#modulo">Interface de 4 pinos e módulo universal</a></li>
+            <li><a href="#receptor">Receptor USB UVC sem fio</a></li>
+            <li><a href="#protocolo">Protocolo de conexão e operação</a></li>
+            <li><a href="#software">Aquisição e documentação no Visus Pro Web</a></li>
+            <li><a href="#dimensional">Análise dimensional comparativa</a></li>
+            <li><a href="#aplicacoes">Aplicações-alvo</a></li>
+            <li><a href="#resultados">Resultados preliminares</a></li>
+            <li><a href="#fundamentacao">Fundamentação em robótica flexível</a></li>
+            <li><a href="#limitacoes">Limitações e caminho regulatório</a></li>
+          </ol>
+        </nav>
+
+        <div class="nx-body">
+          <section class="nx-sec" id="introducao">
+            <h2><span>1</span>Introdução</h2>
+            <p>A videoendoscopia flexível convencional depende de torres de vídeo dedicadas, de cabos entre o endoscópio e o processador e, em geral, de um conjunto de equipamentos por especialidade. Esse arranjo eleva o custo de aquisição, limita a portabilidade e prende o médico fisicamente à estação de trabalho.</p>
+            <p>O Nexus V propõe três decisões de arquitetura: (i) <strong>separar a eletrônica da mecânica</strong>, concentrando captura, controle de imagem, energia e rádio em um módulo universal reutilizado por todas as sondas; (ii) <strong>eliminar o cabo até o computador</strong>, transmitindo o vídeo por enlace sem fio a um receptor na ponta da cadeia; e (iii) <strong>adotar a classe padrão USB Video Class</strong> nesse receptor, de modo que qualquer computador o reconheça como câmera e o software clínico — o Visus Pro Web — opere com qualquer sonda da família sem integração específica.</p>
+            <p>A concepção mecânica da seção de flexão e o método de desenvolvimento seguem a literatura de robótica flexível aplicada à endoscopia, em particular os estudos reunidos por Ren<a class="nx-ref" href="#r1">[1]</a>, que tratam de endoscópios nasais de pequeno diâmetro, flexão por tendões e verificação de projeto por comparação com o estado da arte.</p>
+          </section>
+
+          <section class="nx-sec" id="arquitetura">
+            <h2><span>2</span>Arquitetura do sistema</h2>
+            <p>O sistema é composto por cinco blocos funcionais encadeados (Figura 2). A sonda contém apenas o que precisa estar na extremidade distal — sensor de imagem e iluminação — e o mecanismo de deflexão. Todo o processamento e a energia ficam no módulo universal. O receptor converte o enlace de rádio em um dispositivo USB padrão, e o restante da cadeia é software.</p>
+          </section>
+
+          <figure class="nx-fig">
+            <div class="nx-draw">
+              <svg viewBox="0 0 1000 330" role="img" aria-labelledby="f2t">
+                <title id="f2t">Diagrama de blocos: sonda, módulo universal, enlace sem fio, receptor USB UVC, computador e Visus Pro Web</title>
+                <defs>
+                  <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d1d1f"/></marker>
+                  <marker id="ar2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0071e3"/></marker>
+                </defs>
+                <rect x="8" y="34" width="372" height="226" rx="18" class="ln-dash"/>
+                <text x="22" y="24" class="t-small">ENDOSCÓPIO · sem cabo, alimentado por bateria</text>
+                <rect x="452" y="34" width="540" height="226" rx="18" class="ln-dash"/>
+                <text x="466" y="24" class="t-small">ESTAÇÃO DE TRABALHO · computador com Chrome ou Edge</text>
+                <rect x="24" y="56" width="160" height="186" rx="14" class="box"/>
+                <text x="40" y="84" class="t-title">Sonda</text>
+                <text x="40" y="110">Sensor CMOS</text><text x="40" y="126" class="t-small">OV9734 · cabeça Ø 2,3 mm</text>
+                <text x="40" y="152">Iluminação LED</text><text x="40" y="168" class="t-small">distal</text>
+                <text x="40" y="194">Seção de flexão</text><text x="40" y="210" class="t-small">tendões · 180°/180°</text>
+                <rect x="204" y="56" width="160" height="186" rx="14" class="box"/>
+                <text x="220" y="84" class="t-title">Módulo universal</text>
+                <text x="220" y="110">Captura do quadro</text>
+                <text x="220" y="134">Balanço de branco</text>
+                <text x="220" y="158">Controle do LED</text>
+                <text x="220" y="182">Rádio Wi-Fi 2,4 GHz</text>
+                <text x="220" y="206">Bateria 2.000 mAh</text>
+                <path d="M184 150H202" class="ln" marker-end="url(#ar2)"/>
+                <path d="M194 156V284" class="ln-thin"/>
+                <text x="200" y="290" class="t-small">contato elétrico de 4 pinos</text>
+                <path d="M364 150H466" class="ln-rf" marker-end="url(#ar2b)"/>
+                <text x="380" y="138" class="t-blue">RF 2,4 GHz</text>
+                <path d="M408 118a12 12 0 0 1 16 0M402 112a20 20 0 0 1 28 0" class="ln-blue"/>
+                <rect x="468" y="56" width="160" height="186" rx="14" class="box-blue"/>
+                <text x="484" y="84" class="t-title t-white">Receptor</text>
+                <text x="484" y="110" class="t-white">Recepção 2,4 GHz</text>
+                <text x="484" y="134" class="t-white">Decodificação</text>
+                <text x="484" y="158" class="t-white">Ponte USB · UVC</text>
+                <text x="484" y="190" class="t-white-dim">Enumera como</text>
+                <text x="484" y="206" class="t-white-dim">câmera padrão</text>
+                <path d="M628 150H646" class="ln" marker-end="url(#ar2)"/>
+                <path d="M638 156V284" class="ln-thin"/>
+                <text x="644" y="290" class="t-small">USB · classe de vídeo (UVC)</text>
+                <rect x="648" y="56" width="160" height="186" rx="14" class="box"/>
+                <text x="664" y="84" class="t-title">Computador</text>
+                <text x="664" y="110">Driver UVC nativo</text><text x="664" y="126" class="t-small">Windows · macOS</text>
+                <text x="664" y="152">Navegador</text><text x="664" y="168" class="t-small">API de câmera (getUserMedia)</text>
+                <text x="664" y="194">Sem driver</text><text x="664" y="210" class="t-small">proprietário</text>
+                <path d="M808 150H826" class="ln" marker-end="url(#ar2)"/>
+                <rect x="828" y="56" width="150" height="186" rx="14" class="box-dark"/>
+                <text x="844" y="84" class="t-title t-white">Visus Pro Web</text>
+                <text x="844" y="110" class="t-white">Vídeo ao vivo</text>
+                <text x="844" y="134" class="t-white">Métricas de imagem</text>
+                <text x="844" y="158" class="t-white">Captura · anotação</text>
+                <text x="844" y="182" class="t-white">Laudo assistido</text>
+                <text x="844" y="212" class="t-white-dim">JPG · MP4 · PDF</text>
+                <text x="24" y="322" class="t-small">Fluxo de dados da esquerda para a direita. Tracejado azul: enlace sem fio. Toda sonda da família percorre o mesmo caminho até o Visus Pro Web.</text>
+              </svg>
+            </div>
+            <figcaption><strong>Figura 2.</strong> Diagrama de blocos do Nexus V. A fronteira entre o endoscópio e a estação de trabalho é atravessada apenas pelo enlace de rádio; do receptor em diante, toda a cadeia usa padrões abertos (USB UVC e a API de câmera do navegador).</figcaption>
+          </figure>
+
+          <figure class="nx-fig">
+            <div class="nx-pair">
+              <figure><img src="assets/nexus-v-componentes.webp" width="1600" height="1200" alt="Componentes do Nexus V desacoplados sobre a mesa: empunhadura com sonda, módulo universal, receptor, suporte e fonte USB" loading="lazy" /><span>(a) Componentes desacoplados: empunhadura com sonda, módulo universal, receptor, suporte e fonte USB externa.</span></figure>
+              <figure><img src="assets/nexus-v-conjunto.webp" width="1600" height="1200" alt="Conjunto Nexus V sobre o notebook: módulo universal, receptor, empunhadura e suporte" loading="lazy" /><span>(b) Módulo universal e receptor ao lado da empunhadura; ao fundo, a tela de acesso do Visus Pro Web.</span></figure>
+            </div>
+            <figcaption><strong>Figura 3.</strong> Protótipos de bancada. O módulo universal (carcaça em fibra de carbono) é o mesmo para todas as sondas; o receptor é alimentado pela porta USB do computador ou por fonte USB externa.</figcaption>
+          </figure>
+
+          <section class="nx-sec" id="sonda">
+            <h2><span>3</span>Sonda e mecanismo de deflexão</h2>
+            <p>A sonda é a única parte do sistema que muda entre especialidades. Ela integra o tubo de inserção, a seção de flexão distal, a cabeça de câmera e o corpo de comando, que aloja o mecanismo de tracionamento dos tendões e a alavanca de deflexão (Figura 4). As premissas dimensionais da sonda de referência estão na Tabela 1.</p>
+            <div class="nx-table-wrap">
+              <table class="nx-table">
+                <caption><strong>Tabela 1.</strong> Premissas dimensionais da sonda de referência.</caption>
+                <thead><tr><th scope="col">Parâmetro</th><th scope="col" class="n">Valor</th><th scope="col">Observação</th></tr></thead>
+                <tbody>
+                  <tr><td>Diâmetro externo do tubo de inserção</td><td class="n">3,4 mm</td><td>Tubo reutilizável</td></tr>
+                  <tr><td>Comprimento útil</td><td class="n">350 mm</td><td>Comprimento efetivo de inserção</td></tr>
+                  <tr><td>Diâmetro da cabeça de câmera</td><td class="n">2,3 mm</td><td>Sensor OV9734</td></tr>
+                  <tr><td>Deflexão para cima / para baixo</td><td class="n">180° / 180°</td><td>Flexão bidirecional em um plano</td></tr>
+                  <tr><td>Canal de trabalho</td><td class="n">—</td><td>Ausente na concepção atual; previsto em variantes</td></tr>
+                  <tr><td>Iluminação</td><td class="n">LED distal</td><td>Intensidade controlada pelo módulo universal</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <figure class="nx-fig">
+            <div class="nx-draw">
+              <svg viewBox="0 0 1000 300" role="img" aria-labelledby="f4t">
+                <title id="f4t">Vista lateral explodida da empunhadura: módulo universal, contato de 4 pinos, corpo de comando com alavanca, tubo de inserção, seção de flexão e ponta distal</title>
+                <defs>
+                  <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#2c2c2e"/><rect width="4" height="8" fill="#3a3a3c"/></pattern>
+                  <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#86868b"/></marker>
+                </defs>
+                <rect x="30" y="112" width="190" height="76" rx="10" fill="url(#carbon)"/>
+                <rect x="216" y="116" width="10" height="68" rx="2" fill="#f5f5f7" stroke="#86868b"/>
+                <g class="fill-ink"><rect x="226" y="128" width="16" height="4"/><rect x="226" y="140" width="16" height="4"/><rect x="226" y="152" width="16" height="4"/><rect x="226" y="164" width="16" height="4"/></g>
+                <path d="M252 150H286" class="ln-thin" marker-end="url(#ar4)" marker-start="url(#ar4)"/>
+                <rect x="296" y="116" width="16" height="68" rx="2" fill="#fff" stroke="#86868b"/>
+                <path d="M312 112H540L620 140V160L540 188H312Z" class="fill-ink"/>
+                <path d="M440 112V64" stroke="#1d1d1f" stroke-width="12" stroke-linecap="round"/>
+                <path d="M410 56a32 32 0 0 1 60 0" class="ln-dash"/>
+                <path d="M620 145H650V155H620Z" class="fill-ink"/>
+                <path d="M650 150H880" stroke="#c7c7cc" stroke-width="9" stroke-linecap="round"/>
+                <path d="M880 150Q915 150 930 125" stroke="#c7c7cc" stroke-width="9" fill="none"/>
+                <g stroke="#86868b" stroke-width="1"><path d="M888 145v10M897 144v10M906 141v10M914 137v10M921 132v9"/></g>
+                <circle cx="933" cy="120" r="6" class="fill-ink"/>
+                <path d="M938 114l26 -22M939 118l34 -8M938 122l28 10" stroke="#ff9f0a" stroke-width="1.4"/>
+                <text x="30" y="98" class="t-title">Módulo universal</text>
+                <text x="30" y="210" class="t-small">eletrônica · rádio · bateria</text>
+                <path d="M234 172V226" class="ln-thin"/>
+                <text x="196" y="242">Contato de 4 pinos</text>
+                <text x="246" y="138" class="t-small">encaixe</text>
+                <text x="480" y="40" class="t-title">Alavanca de deflexão</text>
+                <text x="330" y="212">Corpo de comando</text>
+                <text x="330" y="228" class="t-small">tracionamento dos tendões</text>
+                <text x="690" y="132">Tubo de inserção Ø 3,4 mm</text>
+                <path d="M905 160V186" class="ln-thin"/>
+                <text x="850" y="202">Seção de flexão</text>
+                <text x="860" y="76" class="t-small">câmera Ø 2,3 mm + LED</text>
+                <path d="M650 268H964" class="ln-thin" marker-end="url(#ar4)" marker-start="url(#ar4)"/>
+                <path d="M650 258V278M964 258V278" class="ln-thin"/>
+                <text x="700" y="258" class="t-small">comprimento útil · 350 mm (sonda de referência)</text>
+              </svg>
+            </div>
+            <figcaption><strong>Figura 4.</strong> Vista lateral explodida (esquemática, fora de escala). O módulo universal encaixa na traseira do corpo de comando pelo contato de 4 pinos; a alavanca traciona o par de tendões que percorre o tubo de inserção até a seção de flexão.</figcaption>
+          </figure>
+
+          <section class="nx-sec">
+            <h3>3.1 Deflexão por tendões antagônicos</h3>
+            <p>A seção de flexão é acionada por um par de tendões posicionados em lados opostos do eixo neutro. A rotação da alavanca traciona um tendão e libera o outro na mesma medida, curvando a extremidade distal no plano dos tendões (Figura 5). O princípio corresponde aos manipuladores por pares antagônicos de tendões analisados por Meng, Xu e Ren<a class="nx-ref" href="#r1">[1, cap. 11]</a> e às plataformas de flexão múltipla do capítulo 12 da mesma obra.</p>
+            <p>Sob a hipótese de curvatura constante, o encurtamento necessário de um tendão situado a uma distância <i>r</i> do eixo neutro para produzir um ângulo de flexão <i>θ</i> é:</p>
+            <div class="nx-eq"><span>Δ<i>L</i> = <i>r</i> · <i>θ</i></span><small>(1) · <i>θ</i> em radianos</small></div>
+            <p>Para a deflexão de projeto de 180° (<i>θ</i> = π rad) e um afastamento ilustrativo de <i>r</i> ≈ 1,2 mm — compatível com um tubo de 3,4 mm —, obtém-se Δ<i>L</i> ≈ 3,8 mm de curso do tendão em cada sentido. O valor real depende da posição dos furos-guia e deve ser confirmado em bancada, junto com as perdas por atrito e a folga do mecanismo.</p>
+          </section>
+
+          <figure class="nx-fig">
+            <div class="nx-draw">
+              <svg viewBox="0 0 1000 340" role="img" aria-labelledby="f5t">
+                <title id="f5t">Esquema da deflexão bidirecional de 180 graus por par de tendões antagônicos</title>
+                <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0071e3"/></marker></defs>
+                <path d="M80 170H420" stroke="#c7c7cc" stroke-width="16" stroke-linecap="round"/>
+                <path d="M80 164H420" stroke="#0071e3" stroke-width="1.6"/>
+                <path d="M80 176H420" stroke="#1d1d1f" stroke-width="1.6"/>
+                <text x="90" y="148" class="t-blue">tendão A</text>
+                <text x="90" y="204">tendão B</text>
+                <path d="M420 170H560" class="ln-dash"/>
+                <text x="566" y="174" class="t-small">0°</text>
+                <path d="M420 170A70 70 0 0 0 420 30" stroke="#1d1d1f" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <circle cx="420" cy="30" r="7" class="fill-blue"/>
+                <text x="510" y="72" class="t-title">+180°</text>
+                <text x="510" y="90" class="t-small">tração em A, alívio em B</text>
+                <path d="M420 170A70 70 0 0 1 420 310" stroke="#86868b" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <circle cx="420" cy="310" r="7" class="fill-ink"/>
+                <text x="510" y="262" class="t-title">−180°</text>
+                <text x="510" y="280" class="t-small">tração em B, alívio em A</text>
+                <path d="M250 120a50 50 0 0 1 0 100" class="ln-blue" marker-end="url(#ar5)" marker-start="url(#ar5)"/>
+                <text x="150" y="252" class="t-small">alavanca → curso ΔL</text>
+                <rect x="660" y="40" width="320" height="260" rx="16" class="box"/>
+                <text x="684" y="74" class="t-title">Modelo de curvatura constante</text>
+                <text x="684" y="112" class="t-mono">ΔL = r · θ</text>
+                <text x="684" y="146" class="t-small">r: afastamento do tendão ao eixo neutro</text>
+                <text x="684" y="166" class="t-small">θ: ângulo de flexão (rad)</text>
+                <path d="M684 186H956" class="ln-thin"/>
+                <text x="684" y="214">Exemplo: θ = π (180°), r ≈ 1,2 mm</text>
+                <text x="684" y="244" class="t-blue">ΔL ≈ 3,8 mm por sentido</text>
+                <text x="684" y="276" class="t-small">Valor ilustrativo; confirmar em bancada.</text>
+              </svg>
+            </div>
+            <figcaption><strong>Figura 5.</strong> Deflexão bidirecional no plano dos tendões. O tracionamento de um tendão com alívio simultâneo do oposto curva a seção de flexão até ±180°; a relação entre curso e ângulo segue a Eq. (1).</figcaption>
+          </figure>
+
+          <section class="nx-sec" id="modulo">
+            <h2><span>4</span>Interface de 4 pinos e módulo universal</h2>
+            <p>A conexão entre sonda e módulo universal é feita por um contato elétrico de quatro vias, que leva à sonda a alimentação do sensor e dos LEDs e traz de volta o sinal de imagem. A padronização dessa interface é o que permite que uma única unidade eletrônica sirva a todas as sondas: cada nova especialidade exige apenas uma nova geometria mecânica, sem redesenho da eletrônica.</p>
+            <p>O módulo universal executa, junto ao sensor, as funções que precisam de baixa latência: <strong>balanço de branco</strong>, <strong>ajuste de intensidade do LED</strong> e <strong>captura do quadro</strong>. Em seguida, o vídeo é transmitido por rádio Wi-Fi em 2,4 GHz. A bateria de 2.000 mAh torna o endoscópio independente de cabo de energia durante o exame.</p>
+            <ul>
+              <li><strong>Entrada:</strong> contato de 4 pinos (sonda).</li>
+              <li><strong>Processamento local:</strong> balanço de branco, controle de LED, captura.</li>
+              <li><strong>Saída:</strong> vídeo por Wi-Fi 2,4 GHz para o receptor.</li>
+              <li><strong>Energia:</strong> bateria de 2.000 mAh, recarregável.</li>
+            </ul>
+          </section>
+
+          <section class="nx-sec" id="receptor">
+            <h2><span>5</span>Receptor USB UVC sem fio</h2>
+            <p>O receptor (Figura 6) é o elemento que torna o sistema compatível com qualquer computador. Ele recebe o vídeo transmitido pelo módulo universal e o reapresenta ao computador como um dispositivo da classe <strong>USB Video Class (UVC)</strong><a class="nx-ref" href="#r2">[2]</a> — a mesma classe implementada por webcams. Como os sistemas operacionais trazem driver UVC nativo, o receptor é reconhecido no momento em que é conectado, sem instalação de software adicional.</p>
+            <p>Para o computador, portanto, o endoscópio sem fio é indistinguível de uma câmera USB comum. Para o médico, o resultado é a ausência de qualquer cabo entre a empunhadura e a estação de trabalho: o único cabo do sistema fica do lado do computador, entre o receptor e a porta USB.</p>
+          </section>
+
+          <figure class="nx-fig">
+            <div class="nx-pair">
+              <figure><img src="assets/nexus-v-receptor-cad.webp" width="778" height="552" alt="Modelo CAD do receptor Nexus V com carcaça verde, aletas de ventilação superiores, duas portas frontais e placa interna visível" loading="lazy" /><span>(a) Modelo CAD do receptor (carcaça em verde), com tampa traseira transparente para mostrar a placa interna. Grade de referência de 10 cm.</span></figure>
+              <figure>
+                <div class="nx-draw nx-draw-fit">
+                  <svg viewBox="0 0 460 330" role="img" aria-labelledby="f6t">
+                    <title id="f6t">Diagrama interno do receptor: antena, recepção, decodificação, ponte USB UVC e porta USB</title>
+                    <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d1d1f"/></marker></defs>
+                    <rect x="20" y="20" width="420" height="250" rx="18" class="ln-dash"/>
+                    <text x="36" y="44" class="t-small">CARCAÇA DO RECEPTOR</text>
+                    <path d="M60 120V80" class="ln-blue"/>
+                    <path d="M44 72a22 22 0 0 1 32 0M36 62a34 34 0 0 1 48 0" class="ln-rf"/>
+                    <text x="40" y="140" class="t-small">antena</text>
+                    <path d="M60 95H100" class="ln" marker-end="url(#ar6)"/>
+                    <rect x="100" y="70" width="140" height="50" rx="10" class="box"/>
+                    <text x="114" y="92" class="t-title">Recepção</text><text x="114" y="110" class="t-small">rádio 2,4 GHz</text>
+                    <path d="M240 95H268" class="ln" marker-end="url(#ar6)"/>
+                    <rect x="270" y="70" width="150" height="50" rx="10" class="box"/>
+                    <text x="284" y="92" class="t-title">Decodificação</text><text x="284" y="110" class="t-small">reconstrução do quadro</text>
+                    <path d="M345 120V158" class="ln" marker-end="url(#ar6)"/>
+                    <rect x="270" y="160" width="150" height="56" rx="10" class="box-blue"/>
+                    <text x="284" y="184" class="t-title t-white">Ponte USB · UVC</text><text x="284" y="202" class="t-white-dim">descritores de câmera</text>
+                    <rect x="100" y="160" width="140" height="56" rx="10" class="box"/>
+                    <text x="114" y="184" class="t-title">Energia 5 V</text><text x="114" y="202" class="t-small">USB do host ou fonte</text>
+                    <path d="M345 216V296" class="ln" marker-end="url(#ar6)"/>
+                    <text x="200" y="300" class="t-title">USB → computador</text>
+                    <text x="200" y="318" class="t-small">classe de vídeo padrão</text>
+                  </svg>
+                </div>
+                <span>(b) Encadeamento funcional interno: recepção, decodificação e ponte para a classe USB UVC.</span>
+              </figure>
+            </div>
+            <figcaption><strong>Figura 6.</strong> Receptor USB UVC sem fio. Fica na ponta da cadeia, junto ao computador, e converte o enlace de 2,4 GHz em um dispositivo de vídeo USB padrão. As aletas superiores dissipam o calor da eletrônica de recepção.</figcaption>
+          </figure>
+
+          <section class="nx-sec">
+            <h3>5.1 Por que USB Video Class</h3>
+            <ul>
+              <li><strong>Sem driver proprietário:</strong> o driver UVC acompanha Windows e macOS; não há instalação, atualização ou certificação de driver a manter.</li>
+              <li><strong>Compatível com o navegador:</strong> dispositivos UVC são expostos às aplicações web pela API padrão de captura de mídia<a class="nx-ref" href="#r3">[3]</a>, o que permite que o Visus Pro Web funcione inteiramente no navegador.</li>
+              <li><strong>Independente da sonda:</strong> qualquer sonda acoplada ao módulo universal chega ao software pelo mesmo dispositivo; o Visus Pro Web não precisa conhecer o modelo da sonda para adquirir a imagem.</li>
+              <li><strong>Substituível:</strong> o receptor pode ser trocado sem alterar o software clínico nem a estação de trabalho.</li>
+            </ul>
+          </section>
+
+          <section class="nx-sec" id="protocolo">
+            <h2><span>6</span>Protocolo de conexão e operação</h2>
+            <p>A Figura 7 descreve a sequência desde o acionamento do endoscópio até a emissão do laudo. A etapa crítica é a enumeração USB (passo 2): ao ser conectado, o receptor declara ao sistema operacional seus descritores de classe de vídeo, e o driver nativo o disponibiliza como câmera. A partir daí, o Visus Pro Web solicita o dispositivo pela API do navegador e passa a receber o fluxo de quadros.</p>
+          </section>
+
+          <figure class="nx-fig">
+            <div class="nx-draw">
+              <svg viewBox="0 0 1000 430" role="img" aria-labelledby="f7t">
+                <title id="f7t">Diagrama de sequência da conexão entre endoscópio, receptor, sistema operacional e Visus Pro Web</title>
+                <defs>
+                  <marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d1d1f"/></marker>
+                  <marker id="ar7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0071e3"/></marker>
+                </defs>
+                <rect x="50" y="16" width="150" height="40" rx="10" class="box-dark"/><text x="125" y="41" text-anchor="middle" class="t-title t-white">Endoscópio</text>
+                <rect x="300" y="16" width="150" height="40" rx="10" class="box-blue"/><text x="375" y="41" text-anchor="middle" class="t-title t-white">Receptor</text>
+                <rect x="550" y="16" width="150" height="40" rx="10" class="box"/><text x="625" y="41" text-anchor="middle" class="t-title">Sistema operacional</text>
+                <rect x="800" y="16" width="150" height="40" rx="10" class="box"/><text x="875" y="41" text-anchor="middle" class="t-title">Visus Pro Web</text>
+                <path d="M125 56V420M375 56V420M625 56V420M875 56V420" class="ln-dash"/>
+                <text x="135" y="94">1. Liga o módulo e estabelece o enlace</text>
+                <path d="M125 104H373" class="ln-rf" marker-end="url(#ar7b)"/>
+                <text x="385" y="140">2. Enumeração USB: dispositivo de classe UVC</text>
+                <path d="M375 150H623" class="ln" marker-end="url(#ar7)"/>
+                <text x="690" y="200">3. Associa o driver UVC nativo</text>
+                <path d="M625 186H680V206H627" class="ln" marker-end="url(#ar7)"/>
+                <text x="640" y="246">4. Solicita a câmera (API do navegador)</text>
+                <path d="M875 256H627" class="ln" marker-end="url(#ar7)"/>
+                <text x="135" y="292" class="t-blue">5. Fluxo de vídeo contínuo · ensaio: 640 × 480 px a 20 fps</text>
+                <path d="M125 304H871" stroke="#0071e3" stroke-width="4" marker-end="url(#ar7b)"/>
+                <text x="660" y="352">6. Métricas · captura · anotação</text>
+                <path d="M875 336H930V356H877" class="ln" marker-end="url(#ar7)"/>
+                <text x="660" y="402">7. Laudo PDF com hash SHA-256</text>
+                <path d="M875 386H930V406H877" class="ln" marker-end="url(#ar7)"/>
+              </svg>
+            </div>
+            <figcaption><strong>Figura 7.</strong> Diagrama de sequência. Só o passo 1 é proprietário (enlace de rádio entre o módulo e o receptor); os passos 2 a 4 usam padrões USB e web, e os passos 6 e 7 ocorrem no Visus Pro Web.</figcaption>
+          </figure>
+
+          <section class="nx-sec" id="software">
+            <h2><span>7</span>Aquisição e documentação no Visus Pro Web</h2>
+            <p>O Visus Pro Web é o software clínico comum a toda a família Nexus. Executado no navegador (Chrome ou Edge, em Windows ou macOS), recebe o vídeo do receptor como câmera USB e organiza o exame por paciente, especialidade e modelo de laudo. As funções relevantes para a cadeia de imagem são:</p>
+            <ul>
+              <li><strong>Monitor de imagem ao vivo:</strong> histograma RGB e indicadores calculados sobre o quadro — qualidade, brilho, contraste, nitidez, percentual de pixels estourados e de sombras (Figura 8).</li>
+              <li><strong>Perfis de imagem:</strong> Neutro, Mucosa (suaviza ruído e reduz reflexo), Baixa luz (realce local e gama) e Alto reflexo (redução de brilho especular), além de ajustes de luz, definição e balanço de branco por canal. Os ajustes valem para a visualização, as fotos e os vídeos, sem alterar a resolução.</li>
+              <li><strong>Captura:</strong> foto, congelamento, comparação, gravação de clipes com duração configurável e controle por voz.</li>
+              <li><strong>Estação de análise:</strong> marcação por retângulo, linha, círculo e traçado, com registro de cada achado por tipo, gravidade e coordenadas em pixels (Figura 9).</li>
+              <li><strong>Laudo:</strong> modelo por especialidade, pré-visualização e exportação em PDF com as imagens analisadas, a tabela de achados e o hash SHA-256 de cada imagem, garantindo a rastreabilidade da evidência (Figura 10).</li>
+              <li><strong>Chronos:</strong> assistente de IA que opera o fluxo do exame e redige sugestões de laudo; todo conteúdo gerado é marcado como sugestão sujeita à revisão médica (Figura 11).</li>
+            </ul>
+          </section>
+
+          <figure class="nx-fig">
+            <img class="nx-shot" src="assets/nexus-v-visus-imagem.webp" width="1600" height="728" alt="Visus Pro Web em otorrinolaringologia: vídeo ao vivo à esquerda e, à direita, monitor com histograma RGB, qualidade 100 de 100, brilho 153, contraste 48, nitidez 394, estourado 0,2% e sombras 0,5%" loading="lazy" />
+            <figcaption><strong>Figura 8.</strong> Aquisição ao vivo pelo receptor UVC (640 × 480 px, 20 fps). À direita, o monitor de imagem com histograma RGB e indicadores do quadro; abaixo, os perfis de imagem e os controles de luz e balanço de branco. Imagem de demonstração.</figcaption>
+          </figure>
+
+          <figure class="nx-fig">
+            <img class="nx-shot" src="assets/nexus-v-visus-analise.webp" width="1600" height="710" alt="Estação de análise de imagem do Visus com três achados marcados: lesão em círculo, pólipo e edema em retângulos, cada um com gravidade e coordenadas" loading="lazy" />
+            <figcaption><strong>Figura 9.</strong> Estação de análise de imagem. Cada marcação gera um registro com tipo de achado, gravidade (baixa, média, alta), coordenadas e área em pixels. Paciente e dados fictícios, para demonstração.</figcaption>
+          </figure>
+
+          <figure class="nx-fig">
+            <div class="nx-pair">
+              <figure><img class="nx-shot" src="assets/nexus-v-visus-achados.webp" width="1225" height="622" alt="Página do laudo em PDF com a imagem anotada e a tabela de achados com localização, tipo e gravidade" loading="lazy" /><span>(a) Página do laudo com a imagem anotada e a tabela de achados.</span></figure>
+              <figure><img class="nx-shot" src="assets/nexus-v-visus-laudo.webp" width="1600" height="745" alt="Pré-visualização do laudo em PDF de quatro páginas com dados do exame e avaliação da mucosa e das pregas vocais" loading="lazy" /><span>(b) Pré-visualização do laudo de quatro páginas, por seções da especialidade.</span></figure>
+            </div>
+            <figcaption><strong>Figura 10.</strong> Laudo gerado pelo Visus Pro Web. Cada imagem é identificada por código, origem e hash SHA-256, e os achados são transcritos com localização em pixels, tipo de marcação e gravidade. Exame demonstrativo fictício.</figcaption>
+          </figure>
+
+          <figure class="nx-fig">
+            <img class="nx-shot" src="assets/nexus-v-visus-chronos.webp" width="1600" height="723" alt="Assistente Chronos no Visus Pro Web redigindo um laudo de videolaringoscopia a partir das notas do exame, como sugestão para revisão médica" loading="lazy" />
+            <figcaption><strong>Figura 11.</strong> Assistente Chronos redigindo o laudo a partir das notas do exame. O texto é apresentado como sugestão e depende de consentimento e revisão do médico antes da emissão.</figcaption>
+          </figure>
+
+          <section class="nx-sec" id="dimensional">
+            <h2><span>8</span>Análise dimensional comparativa</h2>
+            <p>Para orientar a família de sondas, a sonda de referência foi comparada com uma base de <strong>61 endoscópios comerciais</strong> de quatro fabricantes (Olympus, Ambu, Richard Wolf e KARL STORZ), em cinco especialidades — urologia, gastroenterologia, otorrinolaringologia, broncoscopia e ginecologia —, construída a partir de <strong>48 fontes técnicas rastreáveis</strong><a class="nx-ref" href="#r8">[8]</a>.</p>
+            <h3>8.1 Método</h3>
+            <ul>
+              <li><strong>Hierarquia de fontes:</strong> (1) documento regulatório, instruções de uso ou ficha técnica oficial; (2) página oficial do fabricante; (3) brochura oficial arquivada; (4) literatura técnica apenas para corroborar dado não publicado. Anúncios e marketplaces foram excluídos.</li>
+              <li><strong>Divergências:</strong> quando tabelas agregadas divergiram da ficha individual, prevaleceu a ficha do modelo; as ocorrências foram registradas.</li>
+              <li><strong>Dados ausentes:</strong> mantidos como não disponíveis; nenhum valor foi estimado por semelhança de família. Conversões de French usaram Fr ≈ 3 × mm.</li>
+              <li><strong>Índice de compatibilidade (0–100):</strong> indicador interno e não clínico, composto pela proximidade do diâmetro do tubo, pela proximidade do comprimento útil e pela compatibilidade geométrica do canal de trabalho, em relação à sonda de referência de 3,4 × 350 mm.</li>
+            </ul>
+          </section>
+
+          <figure class="nx-fig">
+            <div class="nx-draw nx-scatter">
+              <svg viewBox="0 0 1000 440" role="img" aria-labelledby="f12t">
+              <title id="f12t">Dispersão do diâmetro do tubo de inserção pelo comprimento útil de endoscópios comerciais, com a sonda de referência do Nexus V em destaque</title>
+              <line x1="90" x2="960" y1="380.0" y2="380.0" class="grid"/>
+              <text x="80" y="384.0" text-anchor="end" class="t-small">0</text>
+              <line x1="90" x2="960" y1="330.0" y2="330.0" class="grid"/>
+              <text x="80" y="334.0" text-anchor="end" class="t-small">2</text>
+              <line x1="90" x2="960" y1="280.0" y2="280.0" class="grid"/>
+              <text x="80" y="284.0" text-anchor="end" class="t-small">4</text>
+              <line x1="90" x2="960" y1="230.0" y2="230.0" class="grid"/>
+              <text x="80" y="234.0" text-anchor="end" class="t-small">6</text>
+              <line x1="90" x2="960" y1="180.0" y2="180.0" class="grid"/>
+              <text x="80" y="184.0" text-anchor="end" class="t-small">8</text>
+              <line x1="90" x2="960" y1="130.0" y2="130.0" class="grid"/>
+              <text x="80" y="134.0" text-anchor="end" class="t-small">10</text>
+              <line x1="90" x2="960" y1="80.0" y2="80.0" class="grid"/>
+              <text x="80" y="84.0" text-anchor="end" class="t-small">12</text>
+              <line x1="90" x2="960" y1="30.0" y2="30.0" class="grid"/>
+              <text x="80" y="34.0" text-anchor="end" class="t-small">14</text>
+              <line x1="186.6" x2="186.6" y1="30" y2="380" class="grid"/>
+              <text x="186.6" y="400" text-anchor="middle" class="t-small">200</text>
+              <line x1="322.8" x2="322.8" y1="30" y2="380" class="grid"/>
+              <text x="322.8" y="400" text-anchor="middle" class="t-small">300</text>
+              <line x1="494.4" x2="494.4" y1="30" y2="380" class="grid"/>
+              <text x="494.4" y="400" text-anchor="middle" class="t-small">500</text>
+              <line x1="727.2" x2="727.2" y1="30" y2="380" class="grid"/>
+              <text x="727.2" y="400" text-anchor="middle" class="t-small">1.000</text>
+              <line x1="863.4" x2="863.4" y1="30" y2="380" class="grid"/>
+              <text x="863.4" y="400" text-anchor="middle" class="t-small">1.500</text>
+              <line x1="90" x2="960" y1="380" y2="380" class="axis"/>
+              <text x="525.0" y="426" text-anchor="middle" class="t-small">Comprimento útil (mm, escala logarítmica)</text>
+              <text transform="translate(28 205.0) rotate(-90)" text-anchor="middle" class="t-small">Diâmetro do tubo de inserção (mm)</text>
+              <rect x="247.9" y="290.0" width="140.8" height="20.0" rx="4" class="window"/>
+              <circle cx="402.2" cy="242.5" r="5" class="dot" tabindex="0" data-tip="Olympus CYF-VH · Cistoscopia flexível · Ø 5,5 mm × 380 mm"/>
+              <circle cx="402.2" cy="245.0" r="5" class="dot" tabindex="0" data-tip="Olympus CYF-V2 · Cistoscopia flexível · Ø 5,4 mm × 380 mm"/>
+              <circle cx="410.9" cy="245.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 4 Cysto · Cistoscopia flexível · Ø 5,4 mm × 390 mm"/>
+              <circle cx="409.2" cy="245.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 5 Cysto HD · Cistoscopia flexível · Ø 5,4 mm × 388 mm"/>
+              <circle cx="592.7" cy="297.5" r="5" class="dot" tabindex="0" data-tip="Olympus URF-V · Ureteroscopia flexível · Ø 3,3 mm × 670 mm"/>
+              <circle cx="592.7" cy="310.0" r="5" class="dot" tabindex="0" data-tip="Olympus URF-V3 · Ureteroscopia flexível · Ø 2,8 mm × 670 mm"/>
+              <circle cx="597.7" cy="312.5" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 5 Uretero · Ureteroscopia flexível · Ø 2,7 mm × 680 mm"/>
+              <circle cx="759.2" cy="235.0" r="5" class="dot" tabindex="0" data-tip="Olympus GIF-XP190N · Gastroscopia ultrafina · Ø 5,8 mm × 1100 mm"/>
+              <circle cx="737.1" cy="157.5" r="5" class="dot" tabindex="0" data-tip="Olympus GIF-1100 · Gastroscopia padrão · Ø 8,9 mm × 1030 mm"/>
+              <circle cx="737.1" cy="160.0" r="5" class="dot" tabindex="0" data-tip="Olympus GIF-Q180 · Gastroscopia padrão · Ø 8,8 mm × 1030 mm"/>
+              <circle cx="737.1" cy="150.0" r="5" class="dot" tabindex="0" data-tip="Olympus GIF-H190 · Gastroscopia padrão · Ø 9,2 mm × 1030 mm"/>
+              <circle cx="737.1" cy="132.5" r="5" class="dot" tabindex="0" data-tip="Olympus GIF-HQ190 · Gastroscopia padrão · Ø 9,9 mm × 1030 mm"/>
+              <circle cx="737.1" cy="107.5" r="5" class="dot" tabindex="0" data-tip="Olympus GIF-1TH190 · Gastroscopia terapêutica · Ø 10,9 mm × 1030 mm"/>
+              <circle cx="737.1" cy="65.0" r="5" class="dot" tabindex="0" data-tip="Olympus GIF-2TH180 · Gastroscopia terapêutica · Ø 12,6 mm × 1030 mm"/>
+              <circle cx="901.4" cy="142.5" r="5" class="dot" tabindex="0" data-tip="Olympus PCF-PH190L · Colonoscopia slim · Ø 9,5 mm × 1680 mm"/>
+              <circle cx="901.4" cy="117.5" r="5" class="dot" tabindex="0" data-tip="Olympus PCF-H190TL · Colonoscopia slim · Ø 10,5 mm × 1680 mm"/>
+              <circle cx="901.4" cy="80.0" r="5" class="dot" tabindex="0" data-tip="Olympus PCF-HQ190L · Colonoscopia slim · Ø 12 mm × 1680 mm"/>
+              <circle cx="823.0" cy="60.0" r="5" class="dot" tabindex="0" data-tip="Olympus CF-HQ190I · Colonoscopia adulta · Ø 12,8 mm × 1330 mm"/>
+              <circle cx="901.4" cy="60.0" r="5" class="dot" tabindex="0" data-tip="Olympus CF-HQ190L · Colonoscopia adulta · Ø 12,8 mm × 1680 mm"/>
+              <circle cx="828.0" cy="60.0" r="5" class="dot" tabindex="0" data-tip="Olympus CF-EZ1500DI · Colonoscopia adulta · Ø 12,8 mm × 1330 mm"/>
+              <circle cx="906.4" cy="60.0" r="5" class="dot" tabindex="0" data-tip="Olympus CF-EZ1500DL · Colonoscopia adulta · Ø 12,8 mm × 1680 mm"/>
+              <circle cx="799.4" cy="97.5" r="5" class="dot" tabindex="0" data-tip="Olympus TJF-Q190V · Duodenoscopia · Ø 11,3 mm × 1240 mm"/>
+              <circle cx="867.8" cy="150.0" r="5" class="dot" tabindex="0" data-tip="Olympus SIF-H290S · Enteroscopia · Ø 9,2 mm × 1520 mm"/>
+              <circle cx="322.8" cy="307.5" r="5" class="dot" tabindex="0" data-tip="Olympus ENF-V3 · ORL diagnóstica · Ø 2,9 mm × 300 mm"/>
+              <circle cx="327.8" cy="307.5" r="5" class="dot" tabindex="0" data-tip="Olympus ENF-V4 · ORL diagnóstica · Ø 2,9 mm × 300 mm"/>
+              <circle cx="322.8" cy="290.0" r="5" class="dot" tabindex="0" data-tip="Olympus ENF-VH · ORL diagnóstica · Ø 3,6 mm × 300 mm"/>
+              <circle cx="327.8" cy="290.0" r="5" class="dot" tabindex="0" data-tip="Olympus ENF-VH2 · ORL diagnóstica · Ø 3,6 mm × 300 mm"/>
+              <circle cx="388.7" cy="257.5" r="5" class="dot" tabindex="0" data-tip="Olympus ENF-VT3 · ORL intervencionista · Ø 4,9 mm × 365 mm"/>
+              <circle cx="322.8" cy="300.0" r="5" class="dot" tabindex="0" data-tip="Olympus E-SteriScope RL-E1801 · ORL diagnóstica · Ø 3,2 mm × 300 mm"/>
+              <circle cx="322.8" cy="255.0" r="5" class="dot" tabindex="0" data-tip="Olympus E-SteriScope RL-E1E01 · ORL intervencionista · Ø 5 mm × 300 mm"/>
+              <circle cx="322.8" cy="305.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 4 RhinoLaryngo Slim · ORL diagnóstica · Ø 3 mm × 300 mm"/>
+              <circle cx="374.6" cy="255.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 4 RhinoLaryngo Intervention · ORL intervencionista · Ø 5 mm × 350 mm"/>
+              <circle cx="555.6" cy="310.0" r="5" class="dot" tabindex="0" data-tip="Olympus BF-XP190 · Broncoscopia ultrafina · Ø 2,8 mm × 600 mm"/>
+              <circle cx="555.6" cy="287.5" r="5" class="dot" tabindex="0" data-tip="Olympus BF-MP190F · Broncoscopia ultrafina · Ø 3,7 mm × 600 mm"/>
+              <circle cx="555.6" cy="277.5" r="5" class="dot" tabindex="0" data-tip="Olympus BF-P190 · Broncoscopia diagnóstica · Ø 4,1 mm × 600 mm"/>
+              <circle cx="555.6" cy="257.5" r="5" class="dot" tabindex="0" data-tip="Olympus BF-Q190 · Broncoscopia diagnóstica · Ø 4,9 mm × 600 mm"/>
+              <circle cx="555.6" cy="252.5" r="5" class="dot" tabindex="0" data-tip="Olympus BF-H190 · Broncoscopia diagnóstica · Ø 5,1 mm × 600 mm"/>
+              <circle cx="555.6" cy="230.0" r="5" class="dot" tabindex="0" data-tip="Olympus BF-1TH190 · Broncoscopia terapêutica · Ø 6 mm × 600 mm"/>
+              <circle cx="555.6" cy="222.5" r="5" class="dot" tabindex="0" data-tip="Olympus BF-XT190 · Broncoscopia terapêutica · Ø 6,3 mm × 600 mm"/>
+              <circle cx="555.6" cy="325.0" r="5" class="dot" tabindex="0" data-tip="Olympus H-SteriScope Zero · Broncoscopia ultrafina · Ø 2,2 mm × 600 mm"/>
+              <circle cx="555.6" cy="300.0" r="5" class="dot" tabindex="0" data-tip="Olympus H-SteriScope Slim · Broncoscopia ultrafina · Ø 3,2 mm × 600 mm"/>
+              <circle cx="560.6" cy="257.5" r="5" class="dot" tabindex="0" data-tip="Olympus H-SteriScope Normal · Broncoscopia diagnóstica · Ø 4,9 mm × 600 mm"/>
+              <circle cx="555.6" cy="235.0" r="5" class="dot" tabindex="0" data-tip="Olympus H-SteriScope Large · Broncoscopia terapêutica · Ø 5,8 mm × 600 mm"/>
+              <circle cx="555.6" cy="225.0" r="5" class="dot" tabindex="0" data-tip="Olympus H-SteriScope Extra · Broncoscopia terapêutica · Ø 6,2 mm × 600 mm"/>
+              <circle cx="555.6" cy="285.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 4 Broncho Slim · Broncoscopia diagnóstica · Ø 3,8 mm × 600 mm"/>
+              <circle cx="555.6" cy="255.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 4 Broncho Regular · Broncoscopia diagnóstica · Ø 5 mm × 600 mm"/>
+              <circle cx="560.6" cy="235.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 4 Broncho Large · Broncoscopia terapêutica · Ø 5,8 mm × 600 mm"/>
+              <circle cx="555.6" cy="312.5" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 5 Broncho 2.7/1.2 · Broncoscopia ultrafina · Ø 2,7 mm × 600 mm"/>
+              <circle cx="555.6" cy="275.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 5 Broncho 4.2/2.2 · Broncoscopia diagnóstica · Ø 4,2 mm × 600 mm"/>
+              <circle cx="560.6" cy="255.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 5 Broncho HD 5.0/2.2 · Broncoscopia terapêutica · Ø 5 mm × 600 mm"/>
+              <circle cx="555.6" cy="240.0" r="5" class="dot" tabindex="0" data-tip="Ambu aScope 5 Broncho HD 5.6/2.8 · Broncoscopia terapêutica · Ø 5,6 mm × 600 mm"/>
+              <circle cx="247.9" cy="302.5" r="5" class="dot" tabindex="0" data-tip="Olympus HYF-XP · Histeroscopia flexível · Ø 3,1 mm × 240 mm"/>
+              <circle cx="247.9" cy="290.0" r="5" class="dot" tabindex="0" data-tip="Olympus HYF-V · Histeroscopia flexível · Ø 3,6 mm × 240 mm"/>
+              <circle cx="214.0" cy="282.5" r="5" class="dot" tabindex="0" data-tip="Richard Wolf Compact Hysteroscope 3.9 · Histeroscopia rígida compacta · Ø 3,9 mm × 217 mm"/>
+              <circle cx="214.0" cy="255.0" r="5" class="dot" tabindex="0" data-tip="Richard Wolf Compact Hysteroscope 5.0 · Histeroscopia rígida compacta · Ø 5 mm × 217 mm"/>
+              <circle cx="172.9" cy="290.0" r="5" class="dot" tabindex="0" data-tip="KARL STORZ BETTOCCHI 4 mm / product size 3.6 · Histeroscopia rígida compacta · Ø 3,6 mm × 192 mm"/>
+              <circle cx="237.9" cy="245.0" r="5" class="dot" tabindex="0" data-tip="KARL STORZ BETTOCCHI 6 mm / product size 5.4 · Histeroscopia rígida compacta · Ø 5,4 mm × 233 mm"/>
+              <circle cx="274.7" cy="330.0" r="5" class="dot" tabindex="0" data-tip="KARL STORZ HOPKINS 2.0 mm / 26 cm · Telescópio rígido ginecológico · Ø 2 mm × 260 mm"/>
+              <circle cx="317.8" cy="307.5" r="5" class="dot" tabindex="0" data-tip="KARL STORZ HOPKINS 2.9 mm / 30 cm · Telescópio rígido ginecológico · Ø 2,9 mm × 300 mm"/>
+              <text x="194.9" y="232.5" text-anchor="middle" class="t-small">ORL · ginecologia</text>
+              <text x="415.2" y="205.0" text-anchor="middle" class="t-small">Cistoscopia</text>
+              <text x="547.1" y="190.0" text-anchor="middle" class="t-small">Broncoscopia</text>
+              <text x="602.6" y="350.0" text-anchor="middle" class="t-small">Ureteroscopia</text>
+              <text x="782.8" y="30.0" text-anchor="middle" class="t-small">Gastroenterologia</text>
+              <circle cx="374.6" cy="295.0" r="8" class="nexus" tabindex="0" data-tip="Nexus V · sonda de referência · Ø 3,4 mm × 350 mm"/>
+              <path d="M380.6 301L434.6 357" class="ln-blue"/>
+              <text x="438.6" y="371" class="t-blue">Nexus V · 3,4 × 350 mm</text>
+              </svg>
+            </div>
+            <figcaption><strong>Figura 12.</strong> Envelope dimensional dos modelos com diâmetro e comprimento informados (cinza) e sonda de referência do Nexus V (azul). Eixo horizontal em escala logarítmica. A área tracejada marca a janela de 2,8–3,6 mm × 240–365 mm, onde se concentram ORL diagnóstica, histeroscopia flexível e telescopia ginecológica. Passe o cursor sobre um ponto para ver o modelo.</figcaption>
+          </figure>
+
+          <section class="nx-sec">
+            <div class="nx-table-wrap">
+              <table class="nx-table">
+                <caption><strong>Tabela 2.</strong> Faixas dimensionais por aplicação e índice de compatibilidade com a sonda de referência (3,4 × 350 mm, sem canal). Tubo: mínimo–máximo (mediana).</caption>
+                <thead><tr><th scope="col">Aplicação</th><th scope="col" class="n">n</th><th scope="col" class="n">Tubo (mm)</th><th scope="col" class="n">Comp. útil (mm)</th><th scope="col" class="n">Canal máx. (mm)</th><th scope="col" class="n">Índice</th></tr></thead>
+                <tbody>
+                  <tr class="hl"><td>ORL diagnóstica</td><td class="n">6</td><td class="n">2,9–3,6 (3,1)</td><td class="n">300</td><td class="n">—</td><td class="n">95</td></tr>
+                  <tr><td>Telescópio rígido ginecológico</td><td class="n">2</td><td class="n">2,0–2,9 (2,45)</td><td class="n">260–300</td><td class="n">—</td><td class="n">85</td></tr>
+                  <tr><td>Histeroscopia flexível</td><td class="n">2</td><td class="n">3,1–3,6 (3,35)</td><td class="n">240</td><td class="n">1,2</td><td class="n">79</td></tr>
+                  <tr><td>Histeroscopia rígida compacta</td><td class="n">4</td><td class="n">3,6–5,4 (4,45)</td><td class="n">192–233</td><td class="n">1,67</td><td class="n">74</td></tr>
+                  <tr><td>Broncoscopia ultrafina</td><td class="n">5</td><td class="n">2,2–3,7 (2,8)</td><td class="n">600</td><td class="n">1,7</td><td class="n">65</td></tr>
+                  <tr><td>ORL intervencionista</td><td class="n">3</td><td class="n">4,9–5,0 (5,0)</td><td class="n">300–365</td><td class="n">2,2</td><td class="n">60</td></tr>
+                  <tr><td>Broncoscopia diagnóstica</td><td class="n">7</td><td class="n">3,8–5,1 (4,9)</td><td class="n">600</td><td class="n">2,2</td><td class="n">57</td></tr>
+                  <tr><td>Ureteroscopia flexível</td><td class="n">3</td><td class="n">2,7–3,3 (2,8)</td><td class="n">670–680</td><td class="n">1,2</td><td class="n">56</td></tr>
+                  <tr><td>Cistoscopia flexível</td><td class="n">5</td><td class="n">5,4–5,5 (5,4)</td><td class="n">380–390</td><td class="n">2,4</td><td class="n">47</td></tr>
+                  <tr><td>Broncoscopia terapêutica</td><td class="n">7</td><td class="n">5,0–6,3 (5,8)</td><td class="n">600</td><td class="n">3,2</td><td class="n">33</td></tr>
+                  <tr><td>Gastroscopia ultrafina</td><td class="n">1</td><td class="n">5,8</td><td class="n">1.100</td><td class="n">2,2</td><td class="n">2</td></tr>
+                  <tr><td>Gastroscopia padrão</td><td class="n">4</td><td class="n">8,8–9,9 (9,05)</td><td class="n">1.030</td><td class="n">2,8</td><td class="n">0</td></tr>
+                  <tr><td>Gastroscopia terapêutica</td><td class="n">2</td><td class="n">10,9–12,6 (11,75)</td><td class="n">1.030</td><td class="n">3,7</td><td class="n">0</td></tr>
+                  <tr><td>Duodenoscopia</td><td class="n">1</td><td class="n">11,3</td><td class="n">1.240</td><td class="n">4,2</td><td class="n">0</td></tr>
+                  <tr><td>Enteroscopia</td><td class="n">1</td><td class="n">9,2</td><td class="n">1.520</td><td class="n">3,2</td><td class="n">0</td></tr>
+                  <tr><td>Colonoscopia slim</td><td class="n">3</td><td class="n">9,5–12,0 (10,5)</td><td class="n">1.680</td><td class="n">3,2</td><td class="n">0</td></tr>
+                  <tr><td>Colonoscopia adulta</td><td class="n">4</td><td class="n">12,8</td><td class="n">1.330–1.680</td><td class="n">3,7</td><td class="n">0</td></tr>
+                  <tr><td>Resectoscopia ginecológica</td><td class="n">1</td><td class="n">7,0</td><td class="n">—</td><td class="n">—</td><td class="n">n/d</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>8.2 Leitura dos resultados</h3>
+            <p><strong>Alta proximidade.</strong> A ORL diagnóstica, com tubos de 2,9–3,6 mm e comprimento típico de 300 mm, é a maior sobreposição com a sonda de referência. A telescopia ginecológica também aparece próxima, mas o diâmetro de uma óptica rígida isolada não representa o conjunto clínico com bainha.</p>
+            <p><strong>Proximidade parcial.</strong> A histeroscopia flexível tem diâmetro praticamente coincidente (3,1–3,6 mm), porém comprimento comercial de 240 mm; a broncoscopia ultrafina e a ureteroscopia têm diâmetro compatível, mas exigem sondas de 600–680 mm. Esses casos indicam variantes de comprimento sobre a mesma base, e não uma nova arquitetura.</p>
+            <p><strong>Fora do envelope.</strong> Gastroscopia, colonoscopia, duodenoscopia e enteroscopia combinam diâmetros de 5,8 a 12,8 mm, comprimentos acima de 1 m e canais de 2,2 a 4,2 mm; não são alvo da plataforma na configuração atual.</p>
+          </section>
+
+          <section class="nx-sec" id="aplicacoes">
+            <h2><span>9</span>Aplicações-alvo</h2>
+            <p>Com base na análise dimensional, o roteiro da família prevê sondas dedicadas sobre o mesmo módulo universal e o mesmo receptor. Todas chegam ao Visus Pro Web pelo caminho descrito na Seção 6.</p>
+            <div class="nx-table-wrap">
+              <table class="nx-table">
+                <caption><strong>Tabela 3.</strong> Família de sondas planejada e referência dimensional de mercado.</caption>
+                <thead><tr><th scope="col">Sonda</th><th scope="col">Especialidade</th><th scope="col">Região anatômica</th><th scope="col">Referência de mercado</th></tr></thead>
+                <tbody>
+                  <tr><td>Nasolaringoscópio</td><td>Otorrinolaringologia</td><td>Cavidade nasal, faringe e laringe</td><td>2,9–3,6 mm × 300 mm</td></tr>
+                  <tr><td>Histeroscópio</td><td>Ginecologia</td><td>Cavidade uterina</td><td>3,1–3,6 mm × 240 mm</td></tr>
+                  <tr><td>Broncoscópio</td><td>Pneumologia</td><td>Traqueia e brônquios</td><td>2,2–3,7 mm × 600 mm (ultrafino)</td></tr>
+                  <tr><td>Cistoscópio</td><td>Urologia</td><td>Uretra e bexiga</td><td>5,4–5,5 mm × 380–390 mm</td></tr>
+                  <tr><td>Uroscópio</td><td>Urologia</td><td>Ureter e pelve renal</td><td>2,7–3,3 mm × 670–680 mm</td></tr>
+                  <tr><td>Colédocoscópio</td><td>Gastro · hepatobiliar</td><td>Ducto biliar</td><td>Em estudo</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>A Figura 13 estima o número de especialistas no Brasil em cada área atendida.</p>
+            <ul class="nx-bars" aria-label="Número estimado de especialistas no Brasil por especialidade">
+              <li class="nx-bar" tabindex="0" data-tip="Ginecologia: ~37.327 especialistas"><span class="nx-bar-label">Ginecologia<small>Histeroscópio</small></span><span class="nx-bar-track"><span class="nx-bar-fill" style="width:85%"></span><span class="nx-bar-value">~37.327</span></span></li>
+              <li class="nx-bar" tabindex="0" data-tip="Otorrinolaringologia: entre 6.500 e 13.000 (média ~8.100)"><span class="nx-bar-label">Otorrinolaringologia<small>Nasolaringoscópio</small></span><span class="nx-bar-track"><span class="nx-bar-fill" style="width:18.4%"></span><span class="nx-bar-value">~8.100</span></span></li>
+              <li class="nx-bar" tabindex="0" data-tip="Urologia: ~6.690 especialistas"><span class="nx-bar-label">Urologia<small>Cistoscópio · uroscópio</small></span><span class="nx-bar-track"><span class="nx-bar-fill" style="width:15.2%"></span><span class="nx-bar-value">~6.690</span></span></li>
+              <li class="nx-bar" tabindex="0" data-tip="Pneumologia: ~4.704 especialistas"><span class="nx-bar-label">Pneumologia<small>Broncoscópio</small></span><span class="nx-bar-track"><span class="nx-bar-fill" style="width:10.7%"></span><span class="nx-bar-value">~4.704</span></span></li>
+              <li class="nx-bar" tabindex="0" data-tip="Gastro e hepatobiliar: ~4.365 (estimado)"><span class="nx-bar-label">Gastro · hepatobiliar<small>Colédocoscópio</small></span><span class="nx-bar-track"><span class="nx-bar-fill" style="width:9.9%"></span><span class="nx-bar-value">~4.365</span></span></li>
+            </ul>
+            <p class="nx-figcap"><strong>Figura 13.</strong> Número estimado de especialistas no Brasil por área. Valores aproximados do estudo de mercado do projeto; para ORL, média entre 6.500 e 13.000.</p>
+          </section>
+
+          <section class="nx-sec" id="resultados">
+            <h2><span>10</span>Resultados preliminares</h2>
+            <p>Os protótipos funcionais (Figuras 1 e 3) foram ensaiados em bancada com o receptor conectado a um notebook com Windows e o Visus Pro Web no navegador. O receptor foi reconhecido como câmera USB sem instalação de driver e o vídeo foi adquirido de forma contínua. A Tabela 4 reúne os indicadores registrados pelo monitor de imagem do software durante o ensaio.</p>
+            <div class="nx-table-wrap">
+              <table class="nx-table">
+                <caption><strong>Tabela 4.</strong> Indicadores registrados em bancada pelo Visus Pro Web (quadro de demonstração, perfil Neutro).</caption>
+                <thead><tr><th scope="col">Indicador</th><th scope="col" class="n">Valor</th><th scope="col">Significado</th></tr></thead>
+                <tbody>
+                  <tr><td>Resolução e taxa de quadros</td><td class="n">640 × 480 px · 20 fps</td><td>Fluxo recebido pelo receptor UVC</td></tr>
+                  <tr><td>Qualidade</td><td class="n">100/100</td><td>Índice composto do quadro</td></tr>
+                  <tr><td>Brilho médio</td><td class="n">153</td><td>Escala de 0 a 255</td></tr>
+                  <tr><td>Contraste</td><td class="n">48</td><td>Dispersão dos níveis de luminância</td></tr>
+                  <tr><td>Nitidez</td><td class="n">394</td><td>Energia de bordas do quadro</td></tr>
+                  <tr><td>Pixels estourados</td><td class="n">0,2%</td><td>Saturação por reflexo especular</td></tr>
+                  <tr><td>Sombras</td><td class="n">0,5%</td><td>Pixels abaixo do limiar inferior</td></tr>
+                  <tr><td>Laudo gerado</td><td class="n">4 páginas</td><td>Com imagens, achados e hash SHA-256</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Os resultados confirmam a viabilidade da cadeia completa — sonda, módulo universal, enlace sem fio, receptor UVC, navegador e laudo — com um único cabo, do lado do computador. Ainda não foram caracterizados a latência fim a fim, o alcance e a robustez do enlace sob interferência, a autonomia da bateria em uso contínuo nem o desempenho óptico (resolução espacial, distorção e profundidade de campo) segundo métodos normalizados.</p>
+          </section>
+
+          <section class="nx-sec" id="fundamentacao">
+            <h2><span>11</span>Fundamentação em robótica flexível</h2>
+            <p>O desenvolvimento do Nexus V se apoiou nos estudos organizados por Ren<a class="nx-ref" href="#r1">[1]</a>, da Universidade Nacional de Singapura, sobre mecanismos de geração de movimento para endoscopia. Os pontos incorporados ao projeto foram:</p>
+            <ul>
+              <li><strong>Anatomia como requisito:</strong> endoscópios nasais diagnósticos situam-se entre 2,7 e 4 mm de diâmetro, e a nasofaringe está a cerca de 90–100 mm da entrada nasal<a class="nx-ref" href="#r1">[1, cap. 3]</a>. A sonda de 3,4 mm foi dimensionada dentro dessa janela.</li>
+              <li><strong>Necessidades do usuário:</strong> diâmetro reduzido, mínimo contato com o tecido, portabilidade e operação simples aparecem como requisitos centrais em estudos de nasofaringoscopia; a eliminação do cabo responde diretamente à portabilidade.</li>
+              <li><strong>Flexão por tendões:</strong> manipuladores por pares antagônicos de tendões e suas variantes (peça única, disco-tubo, vértebras) fundamentam a seção de flexão e a Eq. (1)<a class="nx-ref" href="#r1">[1, caps. 11–12]</a>.</li>
+              <li><strong>Contínuo × segmentado:</strong> a comparação entre corpos flexíveis contínuos (tubos com ranhuras ou perfurações) e segmentados orienta a escolha entre rigidez, controle de torção e vida útil.</li>
+              <li><strong>Método de projeto:</strong> contexto clínico, especificação parametrizada, protótipo, verificação e benchmarking contra o estado da arte — o mesmo roteiro que conduziu à análise dimensional da Seção 8 —, com prototipagem iterativa por impressão 3D.</li>
+            </ul>
+          </section>
+
+          <section class="nx-sec" id="limitacoes">
+            <h2><span>12</span>Limitações e caminho regulatório</h2>
+            <div class="nx-note"><p><strong>O Nexus V é um projeto de pesquisa e desenvolvimento e não é um dispositivo médico registrado.</strong> A análise dimensional é exclusivamente geométrica e preliminar: compatibilidade de diâmetro e comprimento não comprova segurança, eficácia, indicação clínica, biocompatibilidade, resistência mecânica, esterilizabilidade, desempenho óptico nem conformidade elétrica. As imagens do software são demonstrativas, com dados fictícios.</p></div>
+            <p class="nx-after-note">Cada sonda será tratada como configuração específica em gestão de risco (ISO 14971<a class="nx-ref" href="#r4">[4]</a>), segurança elétrica e requisitos particulares de equipamentos endoscópicos (IEC 60601-1 e IEC 60601-2-18<a class="nx-ref" href="#r5">[5]</a>), biocompatibilidade (ISO 10993-1<a class="nx-ref" href="#r6">[6]</a>), ciclo de vida do software (IEC 62304<a class="nx-ref" href="#r7">[7]</a>), validação de reprocessamento e usabilidade, antes da regularização junto à ANVISA. Os próximos passos de engenharia incluem a caracterização do enlace sem fio (latência, alcance, coexistência em 2,4 GHz), a autonomia da bateria, o desempenho óptico normalizado e os ensaios de ciclo da seção de flexão.</p>
+          </section>
+
+          <section class="nx-sec nx-refs" id="referencias">
+            <h2>Referências</h2>
+            <ol>
+              <li id="r1">REN, H. (org.). <cite>Flexible Robotics in Medicine: A Design Journey of Motion Generation Mechanisms and Biorobotic System Development</cite>. Londres: Academic Press/Elsevier, 2020. ISBN 978-0-12-817595-8.</li>
+              <li id="r2">USB IMPLEMENTERS FORUM. <cite>Universal Serial Bus Device Class Definition for Video Devices</cite>, revisão 1.5. 2012.</li>
+              <li id="r3">W3C. <cite>Media Capture and Streams</cite> (getUserMedia).</li>
+              <li id="r4">ISO 14971:2019. <cite>Medical devices — Application of risk management to medical devices</cite>.</li>
+              <li id="r5">IEC 60601-1 e IEC 60601-2-18. <cite>Medical electrical equipment — General requirements for basic safety and essential performance</cite>; <cite>Particular requirements for endoscopic equipment</cite>.</li>
+              <li id="r6">ISO 10993-1:2018. <cite>Biological evaluation of medical devices — Part 1</cite>.</li>
+              <li id="r7">IEC 62304. <cite>Medical device software — Software life cycle processes</cite>.</li>
+              <li id="r8">SIRIUS DYNAMICS. <cite>Análise dimensional de endoscópios — Nexus V</cite>. Base técnica com 61 modelos, 5 especialidades, 4 fabricantes e 48 fontes. Documento interno, atualização de 21/06/2026.</li>
+            </ol>
+          </section>
+        </div>
+      </article>
+
+      <section class="nx-cta">
+        <h2>Colabore com o Nexus V.</h2>
+        <p>Parcerias clínicas, validação, fabricação ou investimento: fale com a equipe de engenharia.</p>
+        <div class="nx-actions">
+          <a class="nx-btn" href="mailto:eric@siriusdynamics.com.br?subject=Projeto%20Nexus%20V">Enviar e-mail</a>
+          <a class="nx-link" href="https://wa.me/5541999904535" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="nx-link" href="visus-medical-suite.html">Conhecer o Visus</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="nx-footer">
+      <div class="nx-footer-in">
+        <span>© 2026 Sirius Dynamics Technology</span>
+        <span><a href="projetos.html">Projetos</a> · <a href="visus-medical-suite.html">Visus</a> · <a href="index.html">Início</a></span>
+      </div>
+    </footer>
+
+    <div class="nx-tip" role="status" aria-live="polite"></div>
+    <script>
+      (function () {
+        var tip = document.querySelector('.nx-tip');
+        function show(el, x, y) { tip.textContent = el.getAttribute('data-tip'); tip.style.left = Math.min(x + 14, innerWidth - 290) + 'px'; tip.style.top = (y + 14) + 'px'; tip.classList.add('on'); }
+        function hide() { tip.classList.remove('on'); }
+        document.querySelectorAll('[data-tip]').forEach(function (el) {
+          el.addEventListener('mousemove', function (e) { show(el, e.clientX, e.clientY); });
+          el.addEventListener('mouseleave', hide);
+          el.addEventListener('focus', function () { var r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top + r.height / 2); });
+          el.addEventListener('blur', hide);
+        });
+      })();
+    </script>
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  <!-- i18n:switch --><style>.lang-switch{background:rgba(10,12,16,.86);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-left:0;border-radius:0 10px 10px 0;display:flex;flex-direction:column;font:600 11px/1 system-ui,-apple-system,Segoe UI,sans-serif;gap:2px;left:0;letter-spacing:.08em;padding:4px;position:fixed;top:50%;transform:translateY(-50%);z-index:10001}.lang-switch a,.lang-switch span{border-radius:7px;color:#fff;padding:8px 7px;text-align:center;text-decoration:none}.lang-switch span{background:#fff;color:#0a0c10}.lang-switch a:hover,.lang-switch a:focus-visible{background:rgba(255,255,255,.18)}@media(max-width:760px){.lang-switch{border-left:1px solid rgba(255,255,255,.22);border-radius:999px;bottom:16px;flex-direction:row;left:16px;top:auto;transform:none}.lang-switch a,.lang-switch span{border-radius:999px;padding:8px 10px}}</style><nav class="lang-switch" aria-label="Idioma"><span aria-current="true">PT</span><a href="/en/nexus-v.html?lang=en" hreflang="en" lang="en" title="View in English">EN</a></nav><!-- /i18n:switch -->
+</body>
+</html>

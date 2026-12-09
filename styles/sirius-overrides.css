@@ -994,3 +994,318 @@
     font-size: 0.56rem;
   }
 }
+
+
+/* ==========================================================================
+   Menu — estilo Apple (2026-12): fundo branco, tipografia limpa, cartões
+   cinza-claro e azul só nos detalhes. Sobrescreve o bloco
+   "Institutional navigation" acima.
+   ========================================================================== */
+.navbar-menu-wrap {
+  --m-bg: #ffffff;
+  --m-panel: #f5f5f7;
+  --m-ink: #1d1d1f;
+  --m-gray: #6e6e73;
+  --m-line: #d2d2d7;
+  --m-blue: #0071e3;
+  --m-blue-hover: #0077ed;
+  --m-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  background: var(--m-bg) !important;
+  color: var(--m-ink);
+  font-family: var(--m-font);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+.navbar-menu-wrap .absolute-background {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #f9f9fb 100%) !important;
+  background-size: auto !important;
+}
+
+/* Barra translúcida no topo: o conteúdo rola por baixo do logo e do X */
+.navbar-menu-wrap::before {
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(255, 255, 255, 0.82);
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  height: 5rem;
+  margin-bottom: -5rem;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 4;
+}
+
+/* Botão X escuro sobre o fundo branco */
+.navbar-menu-button.w--open .menu-bar-1,
+.navbar-menu-button.w--open .menu-bar-2,
+.navbar-menu-button.w--open .menu-bar-3 {
+  background: #1d1d1f;
+}
+.navbar-menu-button.w--open .menu-image {
+  filter: none;
+}
+
+/* Entrada suave dos itens ao abrir */
+@keyframes siriusMenuIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.navbar-menu-wrap .sirius-menu-main-link,
+.navbar-menu-wrap .sirius-menu-secondary {
+  animation: siriusMenuIn 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+.navbar-menu-wrap .sirius-menu-main-link:nth-child(2) { animation-delay: 0.04s; }
+.navbar-menu-wrap .sirius-menu-main-link:nth-child(3) { animation-delay: 0.08s; }
+.navbar-menu-wrap .sirius-menu-main-link:nth-child(4) { animation-delay: 0.12s; }
+.navbar-menu-wrap .sirius-menu-main-link:nth-child(5) { animation-delay: 0.16s; }
+.navbar-menu-wrap .sirius-menu-secondary { animation-delay: 0.12s; }
+
+/* Topo */
+.navbar-menu-wrap .sirius-menu-topline {
+  border-bottom: 1px solid var(--m-line);
+  color: var(--m-gray);
+  font-family: var(--m-font);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.navbar-menu-wrap .sirius-menu-index {
+  color: var(--m-gray);
+}
+
+/* Links principais: títulos grandes, sem numeração */
+.navbar-menu-wrap .sirius-menu-primary {
+  gap: 0.15rem;
+}
+.navbar-menu-wrap .sirius-menu-main-link {
+  align-items: center;
+  border-bottom: 0;
+  color: var(--m-ink);
+  display: flex;
+  justify-content: space-between;
+  padding: clamp(0.45rem, 1.1vh, 0.8rem) 0;
+  text-align: left;
+}
+.navbar-menu-wrap .sirius-menu-main-link > span {
+  display: none;
+}
+.navbar-menu-wrap .sirius-menu-main-link > div {
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+.navbar-menu-wrap .sirius-menu-main-link strong {
+  font-family: var(--m-font);
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  transition: color 0.2s ease;
+}
+.navbar-menu-wrap .sirius-menu-main-link small {
+  color: var(--m-gray);
+  font-size: clamp(0.8rem, 0.85vw, 0.92rem);
+  letter-spacing: 0;
+}
+.navbar-menu-wrap .sirius-menu-main-link::after {
+  color: var(--m-blue);
+  content: "›";
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.navbar-menu-wrap .sirius-menu-main-link:hover,
+.navbar-menu-wrap .sirius-menu-main-link:focus-visible {
+  border-color: transparent;
+  color: var(--m-ink);
+  padding-left: 0;
+}
+.navbar-menu-wrap .sirius-menu-main-link:hover strong,
+.navbar-menu-wrap .sirius-menu-main-link:focus-visible strong {
+  color: var(--m-blue);
+}
+.navbar-menu-wrap .sirius-menu-main-link:hover small,
+.navbar-menu-wrap .sirius-menu-main-link:focus-visible small {
+  color: var(--m-gray);
+}
+.navbar-menu-wrap .sirius-menu-main-link:hover::after,
+.navbar-menu-wrap .sirius-menu-main-link:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* Painel "Acesso direto" */
+.navbar-menu-wrap .sirius-menu-secondary {
+  align-self: center;
+  background: var(--m-panel);
+  border: 0;
+  border-radius: 28px;
+  gap: 1.4rem;
+  padding: clamp(1.5rem, 2.6vw, 2.6rem);
+  text-align: left;
+}
+.navbar-menu-wrap .sirius-menu-directory-head {
+  align-items: baseline;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.navbar-menu-wrap .sirius-menu-directory-head > span {
+  color: var(--m-ink);
+  font-family: var(--m-font);
+  font-size: clamp(1.4rem, 1.8vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+.navbar-menu-wrap .sirius-menu-directory-head p {
+  color: var(--m-gray);
+  font-size: 0.85rem;
+}
+.navbar-menu-wrap .sirius-menu-directory-group {
+  border-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.navbar-menu-wrap .sirius-menu-directory-title {
+  min-height: 0;
+  padding-bottom: 0.15rem;
+}
+.navbar-menu-wrap .sirius-menu-directory-title > span {
+  color: var(--m-gray);
+  font-family: var(--m-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.navbar-menu-wrap .sirius-menu-directory-title > small {
+  display: none;
+}
+.navbar-menu-wrap .sirius-menu-card {
+  background: #ffffff;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  color: var(--m-ink);
+  padding: 1rem 1.15rem;
+  text-align: left;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.navbar-menu-wrap .sirius-menu-card > span {
+  color: var(--m-gray);
+  font-family: var(--m-font);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.navbar-menu-wrap .sirius-menu-card > strong {
+  font-family: var(--m-font);
+  font-size: clamp(0.98rem, 1.1vw, 1.12rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.navbar-menu-wrap .sirius-menu-card > b {
+  color: var(--m-blue);
+  font-size: 0;
+}
+.navbar-menu-wrap .sirius-menu-card > b::before {
+  content: "›";
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1;
+}
+.navbar-menu-wrap .sirius-menu-card:hover,
+.navbar-menu-wrap .sirius-menu-card:focus-visible {
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  color: var(--m-ink);
+  padding-left: 1.15rem;
+  padding-right: 1.15rem;
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* Rodapé */
+.navbar-menu-wrap .sirius-menu-footer {
+  border-top: 1px solid var(--m-line);
+  color: var(--m-gray);
+  font-size: 0.85rem;
+}
+.navbar-menu-wrap .sirius-menu-footer a {
+  font-family: var(--m-font);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.navbar-menu-wrap .sirius-menu-footer a span {
+  font-size: 1rem;
+}
+.navbar-menu-wrap .sirius-menu-footer .sirius-menu-association {
+  color: var(--m-blue);
+}
+.navbar-menu-wrap .sirius-menu-footer .sirius-menu-association span {
+  color: var(--m-blue);
+}
+.navbar-menu-wrap .sirius-menu-footer .sirius-menu-association:hover,
+.navbar-menu-wrap .sirius-menu-footer .sirius-menu-association:focus-visible {
+  color: var(--m-blue);
+  text-decoration: underline;
+}
+.navbar-menu-wrap .sirius-menu-footer .sirius-menu-contact {
+  background: var(--m-blue);
+  border: 0;
+  border-radius: 980px;
+  color: #ffffff;
+  padding: 0.7rem 1.35rem;
+  transition: background 0.2s ease;
+}
+.navbar-menu-wrap .sirius-menu-footer .sirius-menu-contact span {
+  color: #ffffff;
+}
+.navbar-menu-wrap .sirius-menu-footer .sirius-menu-contact:hover,
+.navbar-menu-wrap .sirius-menu-footer .sirius-menu-contact:focus-visible {
+  background: var(--m-blue-hover);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-menu-wrap .sirius-menu-main-link,
+  .navbar-menu-wrap .sirius-menu-secondary { animation: none; }
+}
+@media screen and (max-width: 1180px) {
+  .navbar-menu-wrap .sirius-menu-secondary {
+    padding: 1.6rem;
+  }
+}
+@media screen and (max-width: 600px) {
+  .navbar-menu-wrap .sirius-menu-main-link strong {
+    font-size: clamp(1.9rem, 9vw, 2.5rem);
+  }
+  .navbar-menu-wrap .sirius-menu-main-link::after {
+    opacity: 1;
+    transform: none;
+    color: #c7c7cc;
+  }
+  .navbar-menu-wrap .sirius-menu-secondary {
+    border-radius: 22px;
+    padding: 1.2rem;
+  }
+  .navbar-menu-wrap .sirius-menu-footer a {
+    font-size: 0.8rem;
+  }
+  .navbar-menu-wrap .sirius-menu-footer .sirius-menu-contact {
+    padding: 0.6rem 1rem;
+  }
+}
+
+/* Menu: Soluções ocupa 2 linhas; Sistemas e Projetos empilhados na 2ª coluna */
+@media (min-width: 768px) { .sirius-menu-directory > .sirius-menu-directory-group:first-child { grid-row: span 2; } }
+

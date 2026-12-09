@@ -1,0 +1,79 @@
+/* Seção "Agentes de IA" — página de Inteligência Artificial (tema claro, estilo Apple) */
+.ai-page .ai-kicker { color:#0071e3; }
+.ai-page .ai-method-list>li>span, .ai-page .ai-trust-grid article>span { color:#0071e3; }
+
+.ag { background:#f5f5f7; color:#1d1d1f; }
+.ag-head { margin:0 auto 4rem; max-width:1120px; }
+.ag-head h2 { font-size:clamp(2.6rem,5vw,5.4rem); font-weight:300; letter-spacing:-.05em; line-height:.98; margin:1.2rem 0 1.6rem; max-width:18ch; }
+.ag-lead { color:rgba(0,0,0,.72); font-size:clamp(1.05rem,1.4vw,1.25rem); line-height:1.7; margin:0; max-width:56rem; }
+.ag-body { margin:0 auto; max-width:1120px; }
+.ag-body>p { color:rgba(0,0,0,.72); font-size:1.04rem; line-height:1.75; margin:0 0 1.4rem; max-width:56rem; }
+.ag-body a:not(.ag-ref) { color:#0066cc; }
+.ag-h { align-items:baseline; border-top:1px solid rgba(0,0,0,.12); display:flex; font-size:clamp(1.5rem,2.4vw,2.1rem); font-weight:500; gap:1rem; letter-spacing:-.02em; margin:4.5rem 0 1.2rem; padding-top:1.6rem; }
+.ag-h span { color:#0071e3; font-size:.95rem; font-variant-numeric:tabular-nums; font-weight:600; min-width:1.6rem; }
+.ag-ref { color:#0071e3; font-size:.72em; margin-left:.12em; text-decoration:none; vertical-align:super; }
+.ag-ref:hover { text-decoration:underline; }
+
+.ag-fig { margin:2.4rem 0 2.8rem; }
+.ag-draw { background:#fff; border:1px solid rgba(0,0,0,.08); border-radius:18px; overflow-x:auto; padding:clamp(1rem,2.5vw,2rem); }
+.ag-draw svg { display:block; height:auto; min-width:760px; width:100%; }
+.ag-fig figcaption { color:#6e6e73; font-size:.9rem; line-height:1.6; margin-top:.9rem; max-width:56rem; }
+.ag-fig figcaption b, .ag-table caption b { color:#1d1d1f; font-weight:600; }
+
+.ag-box { fill:#fff; stroke:#d2d2d7; stroke-width:1.2; }
+.ag-dash { stroke:#0071e3; stroke-dasharray:6 5; }
+.ag-panel { fill:#f5f5f7; stroke:#d2d2d7; stroke-width:1.2; }
+.ag-box-blue { fill:#0071e3; }
+.ag-inner { fill:rgba(255,255,255,.16); stroke:rgba(255,255,255,.35); }
+.ag-t { fill:#1d1d1f; font:600 15px -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter Tight",Arial,sans-serif; }
+.ag-s { fill:#6e6e73; font:400 12.5px -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter Tight",Arial,sans-serif; }
+.ag-white { fill:#fff; }
+.ag-white-dim { fill:rgba(255,255,255,.78); }
+.ag-blue { fill:#0071e3; }
+.ag-ln { fill:none; stroke:#1d1d1f; stroke-width:1.4; }
+.ag-ln-blue { fill:none; stroke:#0071e3; stroke-width:1.6; }
+.ag-ln-thin { stroke:#86868b; stroke-width:1; }
+.ag-dashed { stroke-dasharray:4 4; }
+.ag-fill-ink { fill:#1d1d1f; }
+.ag-fill-blue { fill:#0071e3; }
+
+.ag-table-wrap { margin:1.8rem 0 2.6rem; overflow-x:auto; }
+.ag-table { background:#fff; border:1px solid rgba(0,0,0,.08); border-collapse:separate; border-radius:16px; border-spacing:0; font-size:.95rem; min-width:640px; overflow:hidden; width:100%; }
+.ag-table caption { caption-side:top; color:#6e6e73; font-size:.9rem; padding:0 0 .8rem; text-align:left; }
+.ag-table th { background:#fbfbfd; color:#6e6e73; font-size:.74rem; font-weight:600; letter-spacing:.06em; padding:.9rem 1.1rem; text-align:left; text-transform:uppercase; }
+.ag-table td { border-top:1px solid rgba(0,0,0,.07); color:rgba(0,0,0,.78); line-height:1.55; padding:.95rem 1.1rem; vertical-align:top; }
+.ag-table td:first-child { color:#1d1d1f; width:24%; }
+.ag-levels td:first-child { color:#0071e3; width:8%; }
+.ag-mono { font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:.85rem; }
+.ag-note { background:#fff; border-left:3px solid #0071e3; border-radius:0 12px 12px 0; color:rgba(0,0,0,.72); font-size:.95rem; line-height:1.65; margin:0 0 1rem; max-width:56rem; padding:1rem 1.3rem; }
+
+.ag-steps { counter-reset:none; display:grid; gap:1px; background:rgba(0,0,0,.08); border:1px solid rgba(0,0,0,.08); border-radius:18px; grid-template-columns:repeat(2,1fr); list-style:none; margin:2rem 0 2.6rem; overflow:hidden; padding:0; }
+.ag-steps li { background:#fff; display:grid; gap:1rem; grid-template-columns:2.6rem 1fr; padding:1.6rem 1.5rem; }
+.ag-steps li>span { color:#0071e3; font-size:.85rem; font-variant-numeric:tabular-nums; font-weight:600; padding-top:.2rem; }
+.ag-steps h4 { font-size:1.2rem; font-weight:500; margin:0 0 .45rem; }
+.ag-steps p { color:rgba(0,0,0,.72); line-height:1.6; margin:0 0 .8rem; }
+.ag-steps small { color:#6e6e73; display:block; font-size:.84rem; line-height:1.55; }
+.ag-steps small b { color:#1d1d1f; font-weight:600; }
+
+.ag-grid { display:grid; gap:1.2rem; grid-template-columns:repeat(2,1fr); margin:1.6rem 0 2.6rem; }
+.ag-grid article { background:#fff; border:1px solid rgba(0,0,0,.08); border-radius:18px; padding:1.6rem 1.6rem 1.4rem; }
+.ag-grid h4 { font-size:1.15rem; font-weight:500; margin:0 0 .8rem; }
+.ag-grid ul, .ag-deliver { margin:0; padding:0; list-style:none; }
+.ag-grid li, .ag-deliver li { border-top:1px solid rgba(0,0,0,.07); color:rgba(0,0,0,.76); line-height:1.55; padding:.7rem 0 .7rem 1.1rem; position:relative; }
+.ag-grid li::before, .ag-deliver li::before { background:#0071e3; border-radius:50%; content:""; height:5px; left:0; position:absolute; top:1.3rem; width:5px; }
+.ag-grid small { color:#6e6e73; display:block; font-size:.84rem; line-height:1.5; margin-top:.8rem; }
+.ag-deliver { margin:1rem 0 3rem; max-width:56rem; }
+
+.ag-refs { border-top:1px solid rgba(0,0,0,.12); margin-top:4rem; padding-top:1.6rem; }
+.ag-refs h3 { color:#6e6e73; font-size:.78rem; font-weight:600; letter-spacing:.12em; margin:0 0 1rem; text-transform:uppercase; }
+.ag-refs ol { color:#6e6e73; font-size:.86rem; line-height:1.6; margin:0; padding-left:1.6rem; }
+.ag-refs li { margin-bottom:.45rem; scroll-margin-top:6rem; }
+.ag-refs li:target { color:#1d1d1f; }
+
+@media (max-width: 760px) {
+  .ag-head { margin-bottom:2.5rem; }
+  .ag-h { margin-top:3.2rem; }
+  .ag-steps, .ag-grid { grid-template-columns:1fr; }
+  .ag-steps li { grid-template-columns:2.4rem 1fr; padding:1.3rem 1.1rem; }
+  .ag-draw svg { min-width:680px; }
+}

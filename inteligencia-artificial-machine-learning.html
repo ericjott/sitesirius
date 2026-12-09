@@ -16,8 +16,9 @@
     <meta property="og:image" content="https://www.siriusdynamics.com.br/assets/ai-computer-vision-nature.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Desenvolvimento de inteligência artificial e machine learning","serviceType":"IA aplicada, LLMs, RAG, agentes, visão computacional e MLOps","url":"https://www.siriusdynamics.com.br/inteligencia-artificial-machine-learning.html","areaServed":{"@type":"Country","name":"Brasil"},"provider":{"@type":"Organization","name":"Sirius Dynamics Technology","url":"https://www.siriusdynamics.com.br/"}}</script>
-    <link rel="stylesheet" href="styles/section-pages.css?v=14" />
-    <link rel="stylesheet" href="styles/lead-form.css?v=1" />
+    <link rel="stylesheet" href="styles/section-pages.css?v=23" />
+    <link rel="stylesheet" href="styles/lead-form.css?v=3" />
+    <link rel="stylesheet" href="styles/ai-agents.css?v=1" />
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P0JT8XQRD7"></script>
     <script>
@@ -26,12 +27,12 @@
       gtag('js', new Date());
       gtag('config', 'G-P0JT8XQRD7');
       gtag('config', 'AW-18114387726');
-    </script>                    <!-- i18n:alternates --><link rel="alternate" hreflang="pt-BR" href="https://www.siriusdynamics.com.br/inteligencia-artificial-machine-learning.html" /><link rel="alternate" hreflang="en" href="https://www.siriusdynamics.com.br/en/artificial-intelligence-machine-learning.html" /><link rel="alternate" hreflang="x-default" href="https://www.siriusdynamics.com.br/en/artificial-intelligence-machine-learning.html" /><!-- /i18n:alternates -->
+    </script>                                                                            <!-- i18n:alternates --><link rel="alternate" hreflang="pt-BR" href="https://www.siriusdynamics.com.br/inteligencia-artificial-machine-learning.html" /><link rel="alternate" hreflang="en" href="https://www.siriusdynamics.com.br/en/artificial-intelligence-machine-learning.html" /><link rel="alternate" hreflang="x-default" href="https://www.siriusdynamics.com.br/en/artificial-intelligence-machine-learning.html" /><!-- /i18n:alternates -->
   </head>
   <body class="ai-page">
     <header class="product-header ai-header">
       <a class="brand" href="index.html">Sirius Dynamics <span>Technology</span></a>
-      <nav aria-label="Navegação principal"><a href="solucoes.html">Soluções</a><a href="#capacidades">Capacidades</a><a href="visus-medical-suite.html">IA na saúde</a><a href="#contato-ia">Contato</a></nav>
+      <nav aria-label="Navegação principal"><a href="solucoes.html">Soluções</a><a href="#capacidades">Capacidades</a><a href="#agentes">Agentes</a><a href="visus-medical-suite.html">IA na saúde</a><a href="#contato-ia">Contato</a></nav>
     </header>
 
     <main>
@@ -53,7 +54,7 @@
           <div class="ai-video-shade" aria-hidden="true"></div>
           <figcaption><span>Percepção computacional</span><span>Visão → contexto → ação</span></figcaption>
         </figure>
-        <div class="ai-hero-rail" aria-label="Principais tecnologias"><span>LLMs + RAG</span><span>Agentes</span><span>Computer vision</span><span>ML preditivo</span><span>Edge AI</span></div>
+        <div class="ai-hero-rail" aria-label="Principais tecnologias"><span>LLMs + RAG</span><span><a href="#agentes">Agentes</a></span><span>Computer vision</span><span>ML preditivo</span><span>Edge AI</span></div>
       </section>
 
       <section class="ai-manifesto ai-section">
@@ -105,6 +106,198 @@
             <li><span>05</span><div><strong>Controle</strong><small>Avaliação, logs e aprovação</small></div></li>
           </ol>
           <p>A escolha entre modelos comerciais, privados ou abertos é feita conforme requisitos de qualidade, latência, custo, privacidade e implantação.</p>
+        </div>
+      </section>
+
+      <section id="agentes" class="ag ai-section" aria-labelledby="ag-title">
+        <header class="ag-head">
+          <span class="ai-kicker">Agentes de IA · engenharia e método</span>
+          <h2 id="ag-title">Agentes que executam trabalho real, com controle mensurável.</h2>
+          <p class="ag-lead">Desenvolvemos agentes de IA sob medida: sistemas em que um modelo de linguagem planeja, consulta fontes autorizadas, aciona ferramentas e verifica o próprio resultado até concluir uma tarefa definida. Tratamos cada agente como um sistema de engenharia — com especificação, arquitetura documentada, conjunto de avaliação, métricas de aceitação e operação monitorada — e não como um prompt isolado.</p>
+        </header>
+
+        <div class="ag-body">
+          <h3 class="ag-h"><span>1</span>Definição operacional</h3>
+          <p>Adotamos a definição usada na literatura de agentes baseados em LLM<a class="ag-ref" href="#ag-r1">[1]</a>: um agente é a composição de quatro elementos — <b>modelo</b> (raciocínio e linguagem), <b>ferramentas</b> (funções com contratos de entrada e saída)<a class="ag-ref" href="#ag-r5">[5]</a>, <b>memória</b> (estado da tarefa e conhecimento recuperável) e <b>laço de controle</b> (a política que decide o próximo passo e quando parar). O que diferencia um agente de um assistente conversacional é a capacidade de agir sobre sistemas externos; por isso, o projeto começa pela delimitação do que ele pode fazer, e não pelo modelo.</p>
+
+          <figure class="ag-fig">
+            <div class="ag-draw">
+              <svg viewBox="0 0 1000 470" role="img" aria-labelledby="ag-f1t">
+                <title id="ag-f1t">Arquitetura de referência de um agente: orquestrador com modelo de linguagem, ferramentas, memória, camada de controle, aprovação humana e observabilidade</title>
+                <defs><marker id="ag-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ag-fill-ink"/></marker><marker id="ag-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ag-fill-blue"/></marker></defs>
+                <rect x="20" y="190" width="150" height="90" rx="12" class="ag-box"/>
+                <text x="95" y="228" text-anchor="middle" class="ag-t">Objetivo</text>
+                <text x="95" y="250" text-anchor="middle" class="ag-s">pedido + contexto</text>
+                <line x1="170" y1="235" x2="262" y2="235" class="ag-ln" marker-end="url(#ag-a)"/>
+                <rect x="265" y="120" width="300" height="230" rx="16" class="ag-box-blue"/>
+                <text x="415" y="152" text-anchor="middle" class="ag-t ag-white">Orquestrador</text>
+                <text x="415" y="172" text-anchor="middle" class="ag-s ag-white-dim">laço de controle</text>
+                <rect x="290" y="190" width="250" height="44" rx="8" class="ag-inner"/>
+                <text x="415" y="217" text-anchor="middle" class="ag-s ag-white">Modelo de linguagem · planejamento</text>
+                <rect x="290" y="244" width="250" height="44" rx="8" class="ag-inner"/>
+                <text x="415" y="271" text-anchor="middle" class="ag-s ag-white">Estado da tarefa · passos · orçamento</text>
+                <text x="415" y="320" text-anchor="middle" class="ag-s ag-white-dim">pensar → agir → observar → decidir</text>
+                <rect x="680" y="30" width="290" height="110" rx="12" class="ag-box"/>
+                <text x="700" y="60" class="ag-t">Ferramentas</text>
+                <text x="700" y="84" class="ag-s">APIs e sistemas internos (ERP, CRM, banco)</text>
+                <text x="700" y="104" class="ag-s">Busca em documentos (RAG)</text>
+                <text x="700" y="124" class="ag-s">Cálculo, código e geração de arquivos</text>
+                <rect x="680" y="180" width="290" height="110" rx="12" class="ag-box"/>
+                <text x="700" y="210" class="ag-t">Memória</text>
+                <text x="700" y="234" class="ag-s">Curto prazo: histórico da tarefa</text>
+                <text x="700" y="254" class="ag-s">Longo prazo: base vetorial e registros</text>
+                <text x="700" y="274" class="ag-s">Somente fontes autorizadas</text>
+                <rect x="680" y="330" width="290" height="110" rx="12" class="ag-box"/>
+                <text x="700" y="360" class="ag-t">Camada de controle</text>
+                <text x="700" y="384" class="ag-s">Permissões mínimas por ferramenta</text>
+                <text x="700" y="404" class="ag-s">Validação de esquema e de política</text>
+                <text x="700" y="424" class="ag-s">Filtros contra injeção de instruções</text>
+                <path d="M565 180 C 620 150, 630 90, 676 88" class="ag-ln" marker-end="url(#ag-a)" marker-start="url(#ag-a)"/>
+                <line x1="565" y1="235" x2="676" y2="235" class="ag-ln" marker-end="url(#ag-a)" marker-start="url(#ag-a)"/>
+                <path d="M565 290 C 620 320, 630 385, 676 385" class="ag-ln" marker-end="url(#ag-a)"/>
+                <rect x="265" y="392" width="300" height="56" rx="12" class="ag-box ag-dash"/>
+                <text x="415" y="417" text-anchor="middle" class="ag-t ag-blue">Aprovação humana</text>
+                <text x="415" y="437" text-anchor="middle" class="ag-s">obrigatória em ações irreversíveis</text>
+                <line x1="415" y1="350" x2="415" y2="389" class="ag-ln-blue" marker-end="url(#ag-ab)"/>
+                <rect x="20" y="30" width="545" height="54" rx="12" class="ag-panel"/>
+                <text x="40" y="54" class="ag-t">Observabilidade</text>
+                <text x="40" y="73" class="ag-s">registro de cada passo, ferramenta chamada, custo, latência e resultado</text>
+                <line x1="415" y1="117" x2="415" y2="87" class="ag-ln-thin ag-dashed"/>
+              </svg>
+            </div>
+            <figcaption><b>Figura A.</b> Arquitetura de referência. O modelo de linguagem não acessa sistemas diretamente: toda ação passa por ferramentas com contrato definido e pela camada de controle, e ações irreversíveis exigem aprovação de uma pessoa.</figcaption>
+          </figure>
+
+          <h3 class="ag-h"><span>2</span>Padrões de raciocínio e ação</h3>
+          <p>A escolha do padrão depende da natureza da tarefa. Usamos o mais simples que atinge o critério de aceitação, porque cada passo adicional aumenta custo, latência e superfície de erro.</p>
+          <div class="ag-table-wrap">
+            <table class="ag-table">
+              <caption><b>Tabela A.</b> Padrões de projeto empregados e critério de escolha.</caption>
+              <thead><tr><th>Padrão</th><th>Como funciona</th><th>Quando usamos</th></tr></thead>
+              <tbody>
+                <tr><td><b>Fluxo determinístico com LLM</b></td><td>Etapas fixas em código; o modelo executa apenas passos de linguagem (extrair, classificar, redigir).</td><td>Processos conhecidos e repetitivos; maior previsibilidade.</td></tr>
+                <tr><td><b>RAG</b><a class="ag-ref" href="#ag-r3">[3]</a></td><td>Recupera trechos de fontes autorizadas antes de gerar a resposta, com citação da origem.</td><td>Perguntas sobre manuais, normas, contratos e bases técnicas.</td></tr>
+                <tr><td><b>ReAct</b><a class="ag-ref" href="#ag-r2">[2]</a></td><td>Alterna raciocínio e chamadas de ferramenta, observando cada resultado antes do próximo passo.</td><td>Tarefas em que o caminho depende do que se descobre no processo.</td></tr>
+                <tr><td><b>Planejar e executar</b></td><td>Um plano explícito é gerado, revisado e executado passo a passo, com replanejamento em caso de falha.</td><td>Tarefas longas, com várias etapas e dependências.</td></tr>
+                <tr><td><b>Autoavaliação</b><a class="ag-ref" href="#ag-r4">[4]</a></td><td>O agente verifica o resultado contra critérios explícitos e corrige antes de entregar.</td><td>Saídas com requisitos verificáveis (formato, cálculo, conformidade).</td></tr>
+                <tr><td><b>Múltiplos agentes</b></td><td>Um orquestrador distribui subtarefas a agentes especializados, cada um com ferramentas próprias.</td><td>Domínios amplos em que a separação de responsabilidades reduz erros.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="ag-fig">
+            <div class="ag-draw">
+              <svg viewBox="0 0 1000 300" role="img" aria-labelledby="ag-f2t">
+                <title id="ag-f2t">Laço de controle do agente com critérios de parada: concluir, escalar para uma pessoa ou interromper por orçamento</title>
+                <defs><marker id="ag-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ag-fill-ink"/></marker></defs>
+                <circle cx="130" cy="150" r="62" class="ag-box"/>
+                <text x="130" y="146" text-anchor="middle" class="ag-t">Pensar</text>
+                <text x="130" y="166" text-anchor="middle" class="ag-s">escolhe o passo</text>
+                <circle cx="330" cy="150" r="62" class="ag-box-blue"/>
+                <text x="330" y="146" text-anchor="middle" class="ag-t ag-white">Agir</text>
+                <text x="330" y="166" text-anchor="middle" class="ag-s ag-white-dim">chama ferramenta</text>
+                <circle cx="530" cy="150" r="62" class="ag-box"/>
+                <text x="530" y="146" text-anchor="middle" class="ag-t">Observar</text>
+                <text x="530" y="166" text-anchor="middle" class="ag-s">lê o resultado</text>
+                <line x1="192" y1="150" x2="264" y2="150" class="ag-ln" marker-end="url(#ag-c)"/>
+                <line x1="392" y1="150" x2="464" y2="150" class="ag-ln" marker-end="url(#ag-c)"/>
+                <path d="M530 88 C 520 30, 140 30, 130 84" class="ag-ln" marker-end="url(#ag-c)"/>
+                <text x="330" y="38" text-anchor="middle" class="ag-s">repete enquanto houver progresso</text>
+                <polygon points="700,150 750,100 800,150 750,200" class="ag-panel"/>
+                <text x="750" y="155" text-anchor="middle" class="ag-t">Decidir</text>
+                <line x1="592" y1="150" x2="696" y2="150" class="ag-ln" marker-end="url(#ag-c)"/>
+                <line x1="800" y1="150" x2="846" y2="70" class="ag-ln" marker-end="url(#ag-c)"/>
+                <line x1="800" y1="150" x2="846" y2="150" class="ag-ln" marker-end="url(#ag-c)"/>
+                <line x1="800" y1="150" x2="846" y2="230" class="ag-ln" marker-end="url(#ag-c)"/>
+                <text x="852" y="66" class="ag-t">Concluir</text>
+                <text x="852" y="84" class="ag-s">critério atendido</text>
+                <text x="852" y="146" class="ag-t ag-blue">Escalar</text>
+                <text x="852" y="164" class="ag-s">dúvida ou ação crítica</text>
+                <text x="852" y="226" class="ag-t">Interromper</text>
+                <text x="852" y="244" class="ag-s">limite de passos/custo</text>
+              </svg>
+            </div>
+            <figcaption><b>Figura B.</b> Laço de controle. Todo agente tem critérios de parada explícitos: conclui quando o critério de aceitação é atendido, transfere para uma pessoa quando há incerteza ou ação crítica, e interrompe ao atingir o limite de passos, tempo ou custo.</figcaption>
+          </figure>
+
+          <h3 class="ag-h"><span>3</span>Níveis de autonomia</h3>
+          <p>A autonomia é uma decisão de projeto, definida por tarefa e revisada com base em evidência. Classificamos os agentes em cinco níveis; a maioria das aplicações corporativas opera bem nos níveis 2 e 3.</p>
+          <div class="ag-table-wrap">
+            <table class="ag-table ag-levels">
+              <caption><b>Tabela B.</b> Escala de autonomia adotada nos projetos.</caption>
+              <thead><tr><th>Nível</th><th>Comportamento</th><th>Papel da pessoa</th></tr></thead>
+              <tbody>
+                <tr><td><b>N0</b></td><td>Responde e sugere; não acessa sistemas.</td><td>Decide e executa tudo.</td></tr>
+                <tr><td><b>N1</b></td><td>Consulta sistemas apenas para leitura.</td><td>Executa as ações.</td></tr>
+                <tr><td><b>N2</b></td><td>Prepara a ação completa (rascunho, formulário, comando).</td><td>Aprova cada ação.</td></tr>
+                <tr><td><b>N3</b></td><td>Executa ações reversíveis; pede aprovação para as irreversíveis.</td><td>Supervisiona e aprova exceções.</td></tr>
+                <tr><td><b>N4</b></td><td>Executa de ponta a ponta dentro de limites definidos.</td><td>Audita por amostragem e indicadores.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="ag-h"><span>4</span>Método de desenvolvimento</h3>
+          <p>O processo é orientado por avaliação: o conjunto de teste é construído antes do agente, e cada etapa só avança quando o critério de saída é atingido.</p>
+          <ol class="ag-steps">
+            <li><span>4.1</span><div><h4>Especificação da tarefa</h4><p>Objetivo, entradas, saídas esperadas, ferramentas permitidas, ações proibidas e nível de autonomia.</p><small><b>Artefato:</b> ficha da tarefa e política de ações. <b>Saída:</b> critérios de aceitação aprovados pelo cliente.</small></div></li>
+            <li><span>4.2</span><div><h4>Conjunto de avaliação</h4><p>Casos reais e sintéticos, incluindo casos-limite e tentativas adversariais, com resposta de referência definida por especialistas do domínio.</p><small><b>Artefato:</b> conjunto de avaliação versionado. <b>Saída:</b> linha de base do processo atual medida.</small></div></li>
+            <li><span>4.3</span><div><h4>Arquitetura e ferramentas</h4><p>Escolha do padrão (Tabela A), dos modelos e das fontes; cada ferramenta recebe contrato em esquema JSON, permissões mínimas e tratamento de erro.</p><small><b>Artefato:</b> documento de arquitetura e contratos. <b>Saída:</b> revisão técnica e de segurança.</small></div></li>
+            <li><span>4.4</span><div><h4>Avaliação controlada</h4><p>Execução repetida sobre o conjunto de avaliação, comparando versões de instruções, modelos e ferramentas; análise dos erros por categoria.</p><small><b>Artefato:</b> relatório de métricas (Tabela C). <b>Saída:</b> metas de aceitação atingidas.</small></div></li>
+            <li><span>4.5</span><div><h4>Piloto supervisionado</h4><p>Operação real com usuários, em nível de autonomia reduzido, comparando resultado e tempo com a linha de base.</p><small><b>Artefato:</b> relatório do piloto. <b>Saída:</b> decisão documentada de ampliar, ajustar ou encerrar.</small></div></li>
+            <li><span>4.6</span><div><h4>Operação e evolução</h4><p>Rastreamento de cada execução, painéis de qualidade e custo, revisão periódica de falhas e reavaliação a cada mudança de modelo ou fonte.</p><small><b>Artefato:</b> painel de observabilidade e registro de mudanças. <b>Saída:</b> ciclo contínuo de melhoria.</small></div></li>
+          </ol>
+
+          <h3 class="ag-h"><span>5</span>Métricas de avaliação</h3>
+          <p>As métricas são definidas na etapa 4.1 e medidas sobre o mesmo conjunto de avaliação em todas as versões, o que permite comparar alterações de forma objetiva.</p>
+          <div class="ag-table-wrap">
+            <table class="ag-table">
+              <caption><b>Tabela C.</b> Indicadores e forma de cálculo.</caption>
+              <thead><tr><th>Indicador</th><th>Definição</th><th>Cálculo</th></tr></thead>
+              <tbody>
+                <tr><td><b>Taxa de sucesso</b></td><td>Tarefas concluídas conforme o critério de aceitação.</td><td class="ag-mono">concluídas ÷ total</td></tr>
+                <tr><td><b>Precisão de ferramentas</b></td><td>Chamadas com ferramenta e parâmetros corretos.</td><td class="ag-mono">chamadas corretas ÷ chamadas</td></tr>
+                <tr><td><b>Fidelidade às fontes</b></td><td>Afirmações sustentadas pelos documentos recuperados.</td><td class="ag-mono">afirmações sustentadas ÷ afirmações</td></tr>
+                <tr><td><b>Taxa de escalonamento</b></td><td>Casos transferidos a uma pessoa, e quantos deveriam ter sido.</td><td class="ag-mono">escalados ÷ total; acerto do escalonamento</td></tr>
+                <tr><td><b>Violações de política</b></td><td>Ações fora do permitido, inclusive em testes adversariais.</td><td class="ag-mono">meta: zero</td></tr>
+                <tr><td><b>Latência</b></td><td>Tempo até a conclusão da tarefa.</td><td class="ag-mono">mediana e percentil 95</td></tr>
+                <tr><td><b>Custo por tarefa</b></td><td>Consumo de modelo e infraestrutura por tarefa concluída.</td><td class="ag-mono">custo total ÷ concluídas</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ag-note">Como a saída de um modelo de linguagem não é determinística, cada caso é executado várias vezes e reportamos a média com a variação observada. Quando a correção é avaliada por outro modelo, essa avaliação é calibrada contra uma amostra revisada por especialistas.</p>
+
+          <h3 class="ag-h"><span>6</span>Segurança e governança</h3>
+          <div class="ag-grid">
+            <article><h4>Ameaças consideradas</h4><ul><li>Injeção de instruções em documentos, e-mails ou páginas lidas pelo agente</li><li>Vazamento de dados entre usuários ou para fora da organização</li><li>Uso excessivo de permissões e ações não intencionais</li><li>Respostas sem sustentação nas fontes</li></ul><small>Classificação baseada no OWASP Top 10 para aplicações com LLM<a class="ag-ref" href="#ag-r6">[6]</a>.</small></article>
+            <article><h4>Controles aplicados</h4><ul><li>Permissão mínima e credenciais próprias por ferramenta</li><li>Conteúdo externo tratado como dado, nunca como instrução</li><li>Aprovação humana para ações irreversíveis</li><li>Registro auditável de cada passo e testes adversariais antes de cada versão</li></ul><small>Gestão de risco alinhada ao NIST AI RMF<a class="ag-ref" href="#ag-r7">[7]</a>, à ISO/IEC 42001<a class="ag-ref" href="#ag-r8">[8]</a> e à LGPD<a class="ag-ref" href="#ag-r9">[9]</a>.</small></article>
+          </div>
+
+          <h3 class="ag-h"><span>7</span>Aplicação: Chronos, no Visus Pro 17.1</h3>
+          <p>O Chronos é o agente que desenvolvemos para o <a href="visus-medical-suite.html">Visus Pro 17.1</a>, software de laudos médicos. Ele acompanha o fluxo do exame e redige sugestões de laudo a partir das anotações e achados registrados pelo médico. Opera no nível N2 da Tabela B: todo conteúdo gerado é identificado como sugestão e só entra no laudo após revisão e consentimento do médico, que permanece responsável pelo documento.</p>
+
+          <h3 class="ag-h"><span>8</span>Entregáveis</h3>
+          <ul class="ag-deliver">
+            <li>Ficha da tarefa, política de ações e critérios de aceitação</li>
+            <li>Conjunto de avaliação versionado e relatório de métricas</li>
+            <li>Código do agente, contratos das ferramentas e documentação de arquitetura</li>
+            <li>Painel de observabilidade e procedimento de revisão de falhas</li>
+            <li>Escolha de modelos comerciais, abertos ou locais conforme qualidade, custo, latência e privacidade</li>
+          </ul>
+
+          <div class="ag-refs">
+            <h3>Referências</h3>
+            <ol>
+              <li id="ag-r1">WANG, L. et al. A survey on large language model based autonomous agents. <i>Frontiers of Computer Science</i>, v. 18, 186345, 2024.</li>
+              <li id="ag-r2">YAO, S. et al. ReAct: synergizing reasoning and acting in language models. <i>ICLR</i>, 2023.</li>
+              <li id="ag-r3">LEWIS, P. et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. <i>NeurIPS</i>, 2020.</li>
+              <li id="ag-r4">SHINN, N. et al. Reflexion: language agents with verbal reinforcement learning. <i>NeurIPS</i>, 2023.</li>
+              <li id="ag-r5">SCHICK, T. et al. Toolformer: language models can teach themselves to use tools. <i>NeurIPS</i>, 2023.</li>
+              <li id="ag-r6">OWASP. <i>Top 10 for Large Language Model Applications</i>. 2025.</li>
+              <li id="ag-r7">NIST. <i>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</i>. NIST AI 100-1, 2023.</li>
+              <li id="ag-r8">ISO/IEC 42001:2023. <i>Information technology — Artificial intelligence — Management system</i>.</li>
+              <li id="ag-r9">BRASIL. Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD).</li>
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -196,7 +389,7 @@
         </div>
       </section>
 
-      <footer class="ai-footer" id="contato-ia"><div class="service-contact"><div class="service-contact-copy"><span class="ai-kicker">Da oportunidade ao sistema em produção</span><h2>Qual decisão você quer tornar mais inteligente?</h2><p>Conte o contexto, os dados disponíveis e o resultado esperado. Estruturamos uma primeira avaliação técnica e uma rota de desenvolvimento adequada ao estágio do projeto.</p><ul><li>Diagnóstico de viabilidade antes da proposta</li><li>Etapas com critérios claros de continuidade</li><li>Tratamento confidencial das informações enviadas</li></ul></div><form class="lead-form" action="https://formsubmit.co/ajax/eric@siriusdynamics.com.br" method="POST" data-lead-form="ia" style="--lead-accent:#b8ff45"><input type="hidden" name="_subject" value="Novo contato — Inteligência Artificial"><input type="hidden" name="_url" value="https://www.siriusdynamics.com.br/inteligencia-artificial-machine-learning.html#contato-ia"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot"><label for="ia-name">Nome<input id="ia-name" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required></label><label for="ia-company">Empresa<input id="ia-company" name="empresa" type="text" placeholder="Nome da empresa" autocomplete="organization"></label><label for="ia-email">E-mail profissional<input id="ia-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required></label><label for="ia-phone">Telefone / WhatsApp <span>(opcional)</span><input id="ia-phone" name="telefone" type="tel" placeholder="+55 (00) 00000-0000" autocomplete="tel"></label><label for="ia-message">Descreva o desafio<textarea id="ia-message" name="mensagem" rows="4" placeholder="Processo, dados disponíveis e resultado esperado" required></textarea></label><label class="consent-check"><input type="checkbox" name="consentimento" value="Autorizo a Sirius Dynamics a utilizar estes dados para entrar em contato sobre este projeto." required><span>Autorizo a Sirius Dynamics a utilizar estes dados para entrar em contato sobre este projeto.</span></label><button type="submit">Iniciar uma conversa <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p><small class="form-note">Se preferir, escreva para <a href="mailto:eric@siriusdynamics.com.br">eric@siriusdynamics.com.br</a>.</small></form></div><div class="ai-legal"><span>© 2026 Sirius Dynamics Technology</span><span>Arquitetura, modelos, infraestrutura e controles são definidos conforme o escopo, a criticidade e os requisitos de dados de cada projeto.</span></div>
+      <footer class="ai-footer" id="contato-ia"><div class="service-contact"><div class="service-contact-copy"><span class="ai-kicker">Da oportunidade ao sistema em produção</span><h2>Qual decisão você quer tornar mais inteligente?</h2><p>Conte o contexto, os dados disponíveis e o resultado esperado. Estruturamos uma primeira avaliação técnica e uma rota de desenvolvimento adequada ao estágio do projeto.</p><ul><li>Diagnóstico de viabilidade antes da proposta</li><li>Etapas com critérios claros de continuidade</li><li>Tratamento confidencial das informações enviadas</li></ul></div><form class="lead-form" action="https://formsubmit.co/ajax/eric@siriusdynamics.com.br" method="POST" data-lead-form="ia"><input type="hidden" name="_subject" value="Novo contato — Inteligência Artificial"><input type="hidden" name="_url" value="https://www.siriusdynamics.com.br/inteligencia-artificial-machine-learning.html#contato-ia"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot"><label for="ia-name">Nome<input id="ia-name" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required></label><label for="ia-company">Empresa<input id="ia-company" name="empresa" type="text" placeholder="Nome da empresa" autocomplete="organization"></label><label for="ia-email">E-mail profissional<input id="ia-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required></label><label for="ia-phone">Telefone / WhatsApp <span>(opcional)</span><input id="ia-phone" name="telefone" type="tel" placeholder="+55 (00) 00000-0000" autocomplete="tel"></label><label for="ia-message">Descreva o desafio<textarea id="ia-message" name="mensagem" rows="4" placeholder="Processo, dados disponíveis e resultado esperado" required></textarea></label><label class="consent-check"><input type="checkbox" name="consentimento" value="Autorizo a Sirius Dynamics a utilizar estes dados para entrar em contato sobre este projeto." required><span>Autorizo a Sirius Dynamics a utilizar estes dados para entrar em contato sobre este projeto.</span></label><button type="submit">Iniciar uma conversa <span aria-hidden="true">↗</span></button><p class="form-status" role="status" aria-live="polite"></p><small class="form-note">Se preferir, escreva para <a href="mailto:eric@siriusdynamics.com.br">eric@siriusdynamics.com.br</a>.</small></form></div><div class="ai-legal"><span>© 2026 Sirius Dynamics Technology</span><span>Arquitetura, modelos, infraestrutura e controles são definidos conforme o escopo, a criticidade e os requisitos de dados de cada projeto.</span></div>
       </footer>
     </main>
     <a class="whatsapp-float" href="https://wa.me/5541999904535?text=Ol%C3%A1!%20Gostaria%20de%20falar%20sobre%20um%20projeto%20de%20intelig%C3%AAncia%20artificial." target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.08 0C5.55 0 .24 5.3.24 11.83c0 2.08.54 4.11 1.57 5.9L.15 24l6.42-1.68a11.8 11.8 0 0 0 5.51 1.37h.01c6.52 0 11.83-5.31 11.83-11.84 0-3.16-1.23-6.13-3.42-8.35Zm-8.42 18.2h-.01a9.83 9.83 0 0 1-5.01-1.37l-.36-.21-3.81 1 1.02-3.71-.23-.38a9.83 9.83 0 0 1-1.5-5.2C2.18 6.39 6.62 1.96 12.08 1.96c2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.02c0 5.46-4.44 9.89-9.91 9.89Zm5.42-7.41c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.69.15-.2.31-.79.98-.97 1.18-.18.2-.36.23-.66.08-.3-.15-1.28-.47-2.44-1.5-.9-.8-1.5-1.78-1.68-2.08-.18-.31-.02-.47.13-.62.14-.14.3-.36.46-.54.15-.18.2-.31.3-.51.1-.2.05-.38-.03-.54-.08-.15-.69-1.66-.95-2.28-.25-.6-.5-.52-.69-.53h-.59c-.2 0-.54.08-.82.38-.28.31-1.07 1.04-1.07 2.54s1.1 2.95 1.25 3.15c.15.2 2.16 3.3 5.23 4.63.73.32 1.3.51 1.74.65.73.23 1.4.2 1.93.12.59-.09 1.78-.73 2.03-1.43.25-.69.25-1.28.18-1.42-.08-.13-.28-.2-.59-.36Z"/></svg><span>WhatsApp</span></a>
